@@ -7,10 +7,10 @@ const stages=['جديد','قيد التحضير','جاهز','تم التسليم
 function clearResult(){result.hidden=true;steps.replaceChildren()}
 function render(data){
  if(!data||typeof data.status!=='string'||(!stages.includes(data.status)&&data.status!=='ملغي')){clearResult();message.textContent='مش قادرين نلاقي الطلب. تأكد من رقم الطلب وحاول تاني.';return false}
- $('status').textContent=data.status;const dt=new Date(data.created_at);$('created').textContent=Number.isNaN(dt.getTime())?'':'تاريخ الطلب: '+dt.toLocaleString('ar-EG');steps.replaceChildren();
+ $('status').textContent=data.status;const dt=new Date(data.created_at);$('created').textContent=Number.isNaN(dt.getTime())?'':'تاريخ الطلب: '+dt.toLocaleString('en-GB');steps.replaceChildren();
  const list=data.status==='ملغي'?['ملغي']:stages,current=stages.indexOf(data.status);
  list.forEach((title,i)=>{const el=document.createElement('li');el.textContent=title;if(data.status==='ملغي')el.className='cancelled';else if(i<current)el.className='done';else if(i===current){el.className='current';el.setAttribute('aria-current','step')}steps.append(el)});
- result.hidden=false;message.textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG');return true;
+ result.hidden=false;message.textContent='آخر تحديث: '+new Date().toLocaleTimeString('en-GB');return true;
 }
 async function check(){
  if(busy)return;const id=digits(field.value.trim()).toLowerCase();if(!valid.test(id)){generation++;tracked='';clearResult();message.textContent='اكتب رقم الطلب كاملًا زي ما ظهر بعد التأكيد.';return}
