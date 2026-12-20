@@ -1,0 +1,26 @@
+/* Small, lightweight moments of motion, without hiding content if JS fails. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp { background-size: 140% 140%; animation: sweet-background 16s ease-in-out infinite alternate; }
+  .lp h1 { text-wrap: balance; }
+  #main article, .gallery-grid figure { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
+  #main article { animation: sweet-card-in .55s cubic-bezier(.2,.7,.2,1) both; }
+  #main article:nth-child(2) { animation-delay: .04s; }
+  #main article:nth-child(3) { animation-delay: .08s; }
+  #main article:nth-child(4) { animation-delay: .12s; }
+  .gallery-grid img { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+  .w, .sz button, .cookie-inquiry { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+  .w:active, .sz button:active, .cookie-inquiry:active { transform: scale(.97); }
+  @media (hover:hover) and (pointer:fine) {
+    #main article:hover, .gallery-grid figure:hover { transform: translateY(-5px); box-shadow: 0 18px 40px #5016281a; }
+    .gallery-grid figure:hover img { transform: scale(1.055); }
+    .w:hover, .cookie-inquiry:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #50162824; }
+  }
+  @keyframes sweet-card-in { from { opacity:0; transform:translateY(14px) } to { opacity:1; transform:translateY(0) } }
+  @keyframes sweet-background { from { background-position: 35% 50% } to { background-position: 65% 55% } }
+}
+/* Cover all legacy animations as well, including script-added reveal classes. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto !important; }
+  *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  .rv, .ja .mh, .ja #faq { opacity:1 !important; translate:none !important; }
+}

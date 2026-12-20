@@ -136,4 +136,5 @@ begin
   return jsonb_build_object('id',v_existing.id,'subtotal',v_existing.subtotal,'delivery_fee',v_existing.delivery_fee,'total',v_existing.total);
 end $$;
 revoke all on function public.ss_create_order(uuid,jsonb) from public;
-grant execute on function public.ss_create_order(uuid,jsonb) to anon,authenticated;
+-- Preview only: do not grant order creation until anti-abuse controls, prices and end-to-end tests are complete.
+revoke execute on function public.ss_create_order(uuid,jsonb) from anon,authenticated;

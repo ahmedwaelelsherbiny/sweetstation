@@ -1,11 +1,13 @@
 # Sweet Station – Supabase setup
 
+**Ordering is paused for public preview:** the SQL revokes anonymous/authenticated execution of `ss_create_order`, and `orderingEnabled` is false in `supabase-config.js`. Do not enable either without implementing anti-abuse controls, confirming prices and testing end-to-end. The staff dashboard remains available to authorized users.
+
 This branch prepares a new backend; it does **not** create or configure a hosted Supabase project. It replaces the storefront's Google Sheets order submission with a validated Supabase RPC when deployed. Existing Google Sheets orders are **not migrated** and need a separate migration if required. The demo page `kitchen-demo.html` remains local-only and should never be mistaken for the real dashboard `kitchen.html`.
 
 ## Set up (project owner)
 
 1. Create a Supabase project, select the appropriate region and securely store its database password yourself. Enable the Data API and email/password authentication.
-2. Open the project SQL Editor and execute `supabase/schema.sql` in full. The SQL creates a private `sweetstation` schema and public RPC functions. `ss_create_order` is callable by anonymous visitors, validates the order, calculates prices server-side, and returns only a receipt. Staff RPCs require the current authenticated user's ID in `sweetstation.staff`. The schema uses its own dedicated objects and initial sample catalog.
+2. Open the project SQL Editor and execute `supabase/schema.sql` in full. The SQL creates a private `sweetstation` schema and public RPC functions. `ss_create_order` validates orders and calculates prices server-side, but its public execution is currently revoked for preview. Staff RPCs require the current authenticated user's ID in `sweetstation.staff`. The schema uses its own dedicated objects and initial sample catalog.
 3. In Authentication settings, **disable public signups**. In Authentication → Users create an email/password account for each trusted employee and complete any necessary email confirmation. Use a strong unique password; do not put passwords in files or messages. In SQL Editor, as the project owner, add each account to staff:
 
    ```sql
