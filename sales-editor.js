@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-const catalog=['تيراميسو كلاسيك - كاملة','ليوبارد تيراميسو - كاملة','تشيز كيك بلوبيري - كاملة','كوكي باي بالشوكولاتة - كاملة','تيراميسو كلاسيك - قطعة','ليوبارد تيراميسو - قطعة','تشيز كيك بلوبيري - قطعة','كوكي باي بالشوكولاتة - قطعة'];
+const catalog=['تيراميسو كلاسيك - كاملة','ليوبارد تيراميسو - كاملة','تشيز كيك بلوبيري - كاملة','كوكي باي بالشوكولاتة - كاملة','تيراميسو كلاسيك - قطعة','ليوبارد تيراميسو - قطعة','تشيز كيك بلوبيري - قطعة','كوكي باي بالشوكولاتة - قطعة','تورتة تيراميسو','حلوى بطبقات التيراميسو','تشكيلة ميني كوكيز'];
 const digits=s=>String(s).replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632)));
 root.createSalesDetailsEditor=function(row,onSave,T){
  const details=document.createElement('details');details.className='edit-details';const summary=document.createElement('summary');summary.textContent=T('تعديل بيانات العميل والأصناف');details.append(summary);
