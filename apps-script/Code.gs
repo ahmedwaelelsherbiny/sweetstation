@@ -1,4 +1,4 @@
-/** Sweet Station: bind this script to the orders spreadsheet. */
+/** Sweet Station orders and staff dashboard, standalone or spreadsheet-bound. */
 const SPREADSHEET_ID = '10D5LGcPna915soHYVHQ-qYGeNzkIlrjejqm90OgnFUI';
 const ORDER_SHEET = 'Sheet1';
 const DELIVERY_FEE = 20;
@@ -36,6 +36,12 @@ function setupOrders() {
   sheet.setFrozenRows(1);
   Logger.log('تمت تهيئة جدول الطلبات.');
 }
+// For a standalone staff deployment: deploy this web app separately as "user accessing".
+// The public order deployment must continue to execute as the owner.
+function doGet() {
+  requireStaff_();
+  return HtmlService.createHtmlOutputFromFile('Dashboard').setTitle('Sweet Station | المطبخ');
+}
 function showDashboard() {
   getOrderSheet_();
   SpreadsheetApp.getUi().showSidebar(HtmlService.createHtmlOutputFromFile('Dashboard').setTitle('المطبخ والطلبات'));
@@ -53,7 +59,7 @@ function listOrders() {
   if (last < 2) return [];
   return sheet.getRange(2, 1, last - 1, HEADERS.length).getDisplayValues().reverse();
 }
-function updateOrder(id, orderState, paymentState) {
+function updateOrder(id, orderState, paymentState, expectedOrderState, expectedPaymentState) {
   requireStaff_();
   if (!/^SS-[A-Z0-9]+$/.test(id) || !ORDER_STATES.includes(orderState) || !PAYMENT_STATES.includes(paymentState)) throw new Error('بيانات غير صحيحة.');
   const lock = LockService.getScriptLock();
@@ -65,6 +71,8 @@ function updateOrder(id, orderState, paymentState) {
     const ids = sheet.getRange(2, 1, last - 1, 1).getDisplayValues();
     const index = ids.findIndex(row => row[0] === id);
     if (index < 0) throw new Error('الطلب غير موجود.');
+    const current = sheet.getRange(index + 2, 13, 1, 2).getDisplayValues()[0];
+    if (current[0] !== expectedOrderState || current[1] !== expectedPaymentState) throw new Error('الطلب اتغير من جهاز آخر. حدّث القائمة وحاول مجددًا.');
     sheet.getRange(index + 2, 13, 1, 2).setValues([[orderState, paymentState]]);
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
