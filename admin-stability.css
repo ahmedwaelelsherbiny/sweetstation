@@ -1,0 +1,18 @@
+/* Keep staff pages within the screen while preserving local table scrolling. */
+html{overscroll-behavior-x:none;overflow-x:hidden}
+@supports(overflow:clip){html{overflow-x:clip}}
+body{min-width:0;max-width:100%;overscroll-behavior-x:none}
+.wrap,#dashboard,header>*,.toolbar>*,.report-form>*,.recipe-panel,.product-form,.edit-card{min-width:0}
+header,.toolbar,.recipe-panel,.product-form,.edit-card,.finance-panel,.report-panel{overflow-wrap:anywhere}
+.table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:750px){
+ /* Text smaller than 16px causes mobile Safari to zoom the page on focus. */
+ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important;max-width:100%;min-width:0}
+ .report-form label{min-width:0}.item-edit{grid-template-columns:minmax(0,1fr) minmax(0,58px) minmax(0,78px)}
+ .hub-card:hover{transform:none}
+}
+html.admin-overlay-open{overflow:hidden;overscroll-behavior:none}
+.admin-print.preview{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.admin-print.preview table{table-layout:fixed}
+.admin-print.preview .print-line>*{min-width:0;overflow-wrap:anywhere}
+@media print{body.printing-admin{position:static!important;top:auto!important;left:auto!important;right:auto!important;width:auto!important;overflow:visible!important}html.admin-overlay-open{overflow:visible!important}}
