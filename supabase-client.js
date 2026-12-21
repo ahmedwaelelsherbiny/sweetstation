@@ -9,6 +9,7 @@ function config(){
  return {base:url.origin,key};
 }
 async function call(path,body,token){
+ if(root.location&&root.location.protocol!=='https:')throw new Error('افتح الموقع باستخدام HTTPS الآمن قبل تسجيل الدخول أو إرسال البيانات.');
  const c=config();const response=await fetch(c.base+path,{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+(token||c.key),'Content-Type':'application/json'},body:JSON.stringify(body)});
  let result;try{result=await response.json()}catch(_){result=null}
  if(!response.ok){const error=new Error((result&&(result.message||result.error_description))||'تعذر الاتصال بالخدمة. حاول مرة أخرى.');error.status=response.status;throw error}
