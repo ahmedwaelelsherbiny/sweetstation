@@ -1,0 +1,1 @@
+`barcode-scanner.min.js` bundles `@zxing/browser` 0.1.5 and its dependencies `@zxing/library` and `ts-custom-error` using esbuild 0.25.5. The corresponding license files are included in this directory. It is loaded locally; scanning does not send camera frames to an external service.
