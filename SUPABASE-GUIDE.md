@@ -18,7 +18,7 @@ The database has a basic ten-minute volume cap (30 new orders overall and 3 per 
 
    Replace the example locally with the actual email. Verify a row was added. Do not share database-owner access with staff. All staff in this version can view customer information and update order/payment status; there are no separate kitchen/manager roles.
 4. From the Supabase project settings obtain the **Project URL** and **publishable key** (or legacy **anon** key). Put only those public values into `supabase-config.js`, then publish the site. **Never place a secret key, `service_role` key, DB password, user password, or access token in the repository or frontend.** The public key is not an authorization mechanism; the database security controls are essential.
-5. The seven currently displayed cart prices were confirmed by the owner. When changing prices, update both `sweetstation.menu` and `index.html`. The server rejects orders when the customer's displayed subtotal differs from the server catalog. The mini-cookie assortment is inquiry-only and does not enter the cart.
+5. The ten currently orderable product prices were confirmed by the owner; the individual leopard item remains unavailable. When changing prices, update both `sweetstation.menu` and `index.html`. The server rejects orders when the customer's displayed subtotal differs from the server catalog.
 6. Verify end-to-end with synthetic data: order as an unauthenticated visitor and confirm the exact subtotal/delivery fee and unique order ID; sign in at `kitchen.html` with an authorized staff account, move status and verify from another signed-in session; test stale conflicting changes; verify an unlisted account and an anonymous client cannot list/update orders; verify transfer status is not automatically confirmed. Do not use real customer data in tests.
 
 ## Important limitations / production readiness
@@ -42,3 +42,11 @@ The database has a basic ten-minute volume cap (30 new orders overall and 3 per 
 ### الإلغاء والطباعة
 
 بناءً على اختيار صاحب المحل، إلغاء الطلب يحذفه فورًا ونهائيًا من الطلبات، والتتبع، والتقارير، وسجل تعديلاته؛ اطبع الفاتورة قبل الإلغاء إن احتجتها وسوِّ أي مبالغ مدفوعة أولًا. يبقى رقم UUID فقط في قائمة محمية لمنع إعادة إنشاء نفس الطلب من محاولة شبكة قديمة. في المطبخ يوجد زر طباعة لكل طلب، وفي المبيعات زر لطباعة التقرير المعروض للفترة المختارة. يمكن اختيار الحفظ PDF من نافذة الطباعة إذا دعمه المتصفح.
+
+
+### Security hardening and limitations
+
+* Kitchen and sales pages use a restrictive Content Security Policy and disallow native form submissions. The client refuses backend requests from HTTP pages; always open the HTTPS site. This is defense in depth, not a substitute for server-side HTTPS enforcement or security headers. In GitHub Pages settings enable **Enforce HTTPS** after DNS and certificate checks succeed.
+* The dashboard clears its in-memory session and displayed order data after 30 minutes without pointer or keyboard activity. This is a local screen lock, not server-side token revocation: an already issued access token may remain valid until it expires. It does not replace device locking. Automatic refresh and alerts do not count as activity.
+* Public signup is disabled and staff-only functions check membership server-side. The public anon key is intentionally public. Never embed service credentials or share passwords. The order tracking UUID is sensitive.
+* MFA for the store staff login is not implemented. Configure strong unique passwords, enable MFA for the GitHub/Supabase *owner accounts*, and add staff MFA only together with an enrollment and recovery flow. Public ordering still lacks strong bot protection: basic shared/phone rate limits can be exhausted, so CAPTCHA/gateway protections, alerting, verified backups and an incident response process remain necessary.
