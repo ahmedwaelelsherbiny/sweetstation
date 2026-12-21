@@ -50,3 +50,7 @@ The database has a basic ten-minute volume cap (30 new orders overall and 3 per 
 * The dashboard clears its in-memory session and displayed order data after 30 minutes without pointer or keyboard activity. This is a local screen lock, not server-side token revocation: an already issued access token may remain valid until it expires. It does not replace device locking. Automatic refresh and alerts do not count as activity.
 * Public signup is disabled and staff-only functions check membership server-side. The public anon key is intentionally public. Never embed service credentials or share passwords. The order tracking UUID is sensitive.
 * MFA for the store staff login is not implemented. Configure strong unique passwords, enable MFA for the GitHub/Supabase *owner accounts*, and add staff MFA only together with an enrollment and recovery flow. Public ordering still lacks strong bot protection: basic shared/phone rate limits can be exhausted, so CAPTCHA/gateway protections, alerting, verified backups and an incident response process remain necessary.
+
+### حساب المبيعات والشحن
+
+تقرير المبيعات (بما فيه المدفوع، غير المدفوع، الأيام وطرق الدفع) يحسب قيمة المنتجات فقط دون رسوم التوصيل، بناءً على تاريخ إنشاء الطلب بتوقيت القاهرة. الدفع مؤكد يدويًا ويعني جزء المنتجات من الطلبات التي وُسمت مدفوعة، وليس حركة نقدية منفصلة. يظل الشحن مضافًا لإجمالي طلب العميل وفاتورة المطبخ؛ الطلبات الملغاة تُحذف ولا تظهر في التقرير.
