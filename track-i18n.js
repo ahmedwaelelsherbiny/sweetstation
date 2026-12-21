@@ -1,6 +1,11 @@
 (function(){
 'use strict';
 const translations={
+ 'افتح رابط التتبع الخاص اللي ظهر بعد التأكيد أو الصقه هنا. احتفظ بالرابط ومتشاركوش مع حد.':'Open your private tracking link from the confirmation or paste it here. Keep the link private.',
+ 'رابط التتبع الخاص':'Private tracking link', 'رقم الطلب: ':'Order number: ',
+ 'لو طلبت من نفس المتصفح، بنحاول نعرض آخر طلب محفوظ على الجهاز. لو الرابط ضاع، تواصل مع المحل برقم الطلب.':'We try to show the last order saved in this browser. If you lose your link, contact the shop with your order number.',
+ 'استلمنا طلبك.':'We received your order.', 'بنجهّز طلبك.':'We are preparing your order.', 'طلبك جاهز.':'Your order is ready.', 'بالهنا والشفا!':'Enjoy!', 'الطلب ملغي.':'The order was cancelled.',
+ 'افتح أو الصق رابط التتبع الخاص كاملًا.':'Open or paste the complete private tracking link.',
  'تابع طلبك':'Track your order', 'العودة للموقع ←':'← Back to the store',
  'من مطبخنا لحد عندك':'From our kitchen to you', 'طلبك وصل لفين؟':'Where is your order?',
  'اكتب رقم الطلب اللي ظهر لك بعد التأكيد. الرقم بيفتح حالة الطلب، فاحتفظ بيه ومتشاركوش مع حد.':'Enter the order number shown after confirmation. It gives access to the order status, so keep it private.',
@@ -9,7 +14,7 @@ const translations={
  'لو كنت طلبت من نفس المتصفح، بنحاول نعرض آخر رقم طلب محفوظ على الجهاز. لو مسحت بيانات المتصفح، استخدم الرقم اللي احتفظت بيه.':'If you ordered in this browser, we try to show the last order number saved on this device. If you cleared browser data, use your saved order number.',
  'جديد':'New', 'قيد التحضير':'In preparation', 'جاهز':'Ready', 'تم التسليم':'Delivered', 'ملغي':'Cancelled',
  'تاريخ الطلب: ':'Order date: ', 'آخر تحديث: ':'Last updated: ',
- 'مش قادرين نلاقي الطلب. تأكد من رقم الطلب وحاول تاني.':'We could not find the order. Check the order number and try again.',
+ 'مش قادرين نلاقي الطلب. تأكد من رابط التتبع وحاول تاني.':'We could not find the order. Check your private link and try again.',
  'اكتب رقم الطلب كاملًا زي ما ظهر بعد التأكيد.':'Enter the complete order number shown after confirmation.',
  'جاري البحث عن الطلب…':'Looking up your order…',
  'تعذر تحديث الحالة. تأكد من الاتصال وحاول تاني.':'Could not update the status. Check your connection and try again.'
