@@ -262,18 +262,18 @@ const INFO=[
 {d:"كوكي كبيرة بشكل باي، دهبية من برّه وطرية من جوه، ومزينة بنقط شوكولاتة.",i:["دقيق","زبدة","سكر","شوكولاتة"],a:["جلوتين","ألبان"]}];
 const pv=document.createElement("div");pv.id="pv";pv.hidden=true;document.body.append(pv);
 const TAG=["طبقات ناعمة. طعم قهوة.","رسمة ليوبارد. بالكاكاو.","ناعمة. ببلوبيري.","دهبية. بالشوكولاتة."];
-function showP(i){const p=P[i],x=p.editorial?INFO[i%4]:{d:p.d,i:[],a:[]};let n=1;
-const more=P.map((_,j)=>j).filter(j=>j!==i&&P[j].rich).slice(0,3).map(j=>`<a href="#p-${j}"><img loading="lazy" src="${P[j].i}" alt=""><b>${escapeMenu(P[j].b)}</b><span>${egp(P[j].p)}</span></a>`).join("");
+function showP(i){const p=P[i],x=p.editorial&&i<INFO.length*2?INFO[i%4]:{d:p.d,i:[],a:[]};let n=1;
+const more=P.map((_,j)=>j).filter(j=>j!==i).slice(0,3).map(j=>`<a href="#p-${j}"><img loading="lazy" src="${P[j].i}" alt=""><b>${escapeMenu(P[j].b)}</b><span>${catalogReady&&P[j].price_confirmed!==false?egp(P[j].p):""}</span></a>`).join("");
 const words=`<span class="wd">${escapeMenu(x.d)}</span>`;
 pv.innerHTML=`<nav class="anav"><button class="pvb" id="pvx" aria-label="رجوع">×</button><b>${escapeMenu(p.b)}</b><span><button class="w sm" id="pvc"></button><button class="w sm buy" id="pvbuy">اشتري</button></span></nav>
-<div class="ah"><small>${p.c}</small><h1>${escapeMenu(p.b)}</h1><p class="tag">${p.editorial?TAG[i%4]:""}</p><div class="aprice"><b>${egp(p.p)}</b></div><div class="acta"><button class="w" id="pvbuy2">اشتري</button>${p.editorial?`<button class="lnk" data-go="ing">المكونات ›</button>`:""}</div><div class="aimg"><img src="${p.i}" alt="${escapeMenu(p.b)}"></div></div>
+<div class="ah"><small>${p.c}</small><h1>${escapeMenu(p.b)}</h1><p class="tag">${p.editorial&&i<8?TAG[i%4]:""}</p><div class="aprice"><b>${catalogReady&&p.price_confirmed!==false?egp(p.p):""}</b></div><div class="acta"><button class="w" id="pvbuy2">اشتري</button>${p.editorial&&i<8?`<button class="lnk" data-go="ing">المكونات ›</button>`:""}</div><div class="aimg"><img src="${p.i}" alt="${escapeMenu(p.b)}"></div></div>
 <section class="ast"><p class="big">${words}</p></section>
-${p.editorial?`<section class="aing rv" id="ing"><h2>المكونات</h2><div class="tiles">${x.i.map(t=>`<div>${t}</div>`).join("")}</div><div class="chips al">${x.a.map(t=>`<span>${t}</span>`).join("")}</div><p class="mut">أي حساسية؟ اكتب تفاصيلها في ملاحظات الطلب قبل التأكيد.</p></section>`:""}
+${p.editorial&&i<8?`<section class="aing rv" id="ing"><h2>المكونات</h2><div class="tiles">${x.i.map(t=>`<div>${t}</div>`).join("")}</div><div class="chips al">${x.a.map(t=>`<span>${t}</span>`).join("")}</div><p class="mut">أي حساسية؟ اكتب تفاصيلها في ملاحظات الطلب قبل التأكيد.</p></section>`:""}
 <section class="ach rv" id="ach"><h2>حدد الكمية</h2>
 <div class="qty"><button data-q="-1" aria-label="قلّل">−</button><output id="pq">1</output><button data-q="1" aria-label="زوّد">+</button></div><button class="w add" id="pva"></button></section>
 <section class="amore rv"><h2>اكتشف كمان</h2><div class="more">${more}</div></section>`;
 const q=t=>pv.querySelector(t),idx=()=>i,cnt=()=>Q.reduce((a,b)=>a+b),
-upd=()=>{q("#pq").textContent=n;q("#pva").textContent="ضيف للسلة · "+egp(P[idx()].p*n);q("#pvc").textContent="السلة ("+cnt()+")";q(".aimg img").src=P[idx()].i};
+upd=()=>{q("#pq").textContent=n;q("#pva").disabled=!catalogReady||!P[idx()].available;q("#pva").textContent=!catalogReady?"جاري التحميل…":!P[idx()].available?"المنتج غير متاح حاليًا":"ضيف للسلة · "+egp(P[idx()].p*n);q("#pvc").textContent="السلة ("+cnt()+")";q(".aimg img").src=P[idx()].i};
 const go=id=>pv.querySelector("#"+id).scrollIntoView({behavior:"smooth",block:"start"});
 pv.onclick=e=>{const b=e.target.closest("button");if(!b)return;
 if(b.dataset.q){n=Math.min(20,Math.max(1,n+ +b.dataset.q));upd()}
@@ -289,14 +289,14 @@ q(".anav").classList.toggle("sb",q("#pvbuy2").getBoundingClientRect().bottom<56)
 pv.onscroll=()=>requestAnimationFrame(f);
 const io=new IntersectionObserver(l=>l.forEach(y=>{if(y.isIntersecting){y.target.classList.add("in");io.unobserve(y.target)}}),{root:pv,threshold:.15});pv.querySelectorAll(".rv").forEach(y=>io.observe(y));
 pv.hidden=false;pv.scrollTop=0;document.body.style.overflow="hidden";upd();pv.classList.remove("in");void pv.offsetWidth;pv.classList.add("in");f()}
-function route(){const m=/^#p-([0-7])$/.exec(location.hash);if(m&&P[+m[1]].rich)showP(+m[1]);else{pv.hidden=true;document.body.style.overflow=""}}
+function route(){const m=/^#p-(0|[1-9]\d*)$/.exec(location.hash);if(m&&Number.isSafeInteger(+m[1])&&+m[1]<P.length)showP(+m[1]);else{pv.hidden=true;document.body.style.overflow=""}}
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest("[data-open]");if(o){location.hash="p-"+o.dataset.open;return}const a=e.target.closest&&e.target.closest("article[data-p]");if(a&&!e.target.closest("button"))location.hash="p-"+a.dataset.p});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pv.hidden&&!$("d").open)location.hash="main"});
 const cart0=cart;cart=()=>{cart0();if(!pv.hidden&&pv.querySelector("#pvc"))pv.querySelector("#pvc").textContent="السلة ("+Q.reduce((a,b)=>a+b)+")"};
 let mcat="الكل";const CATS=["الكل","تيراميسو","تشيز كيك","كوكيز"];
 draw=function(){const term=$("s").value.trim().toLowerCase();const L=P.map((_,i)=>i).filter(i=>(mcat==="الكل"||P[i].c===mcat)&&(!term||(P[i].n+" "+P[i].d+" "+tr(P[i].n)).toLowerCase().includes(term)));
-$("main").innerHTML=`<h2 class="mh">المنيو</h2><div class="cr">${CATS.map(c=>`<button class="cc" data-cat="${c}" aria-pressed="${c===mcat}">${c}</button>`).join("")}</div><div class="mg">${!L.length?"<p>مفيش صنف بالاسم ده، جرّب كلمة تانية.</p>":""}${L.map(i=>`<div class="mc" ${i<8&&P[i].rich?`data-p="${i}"`:""}><img loading="lazy" decoding="async" src="${P[i].i}" alt="${escapeMenu(P[i].b)}"><h3>${escapeMenu(P[i].b)}</h3><p>${escapeMenu(P[i].d)}</p>${i<8&&P[i].rich?`<button class="det" data-open="${i}">تفاصيل ›</button>`:""}<div class="sz"><button data-a="${i}" ${!catalogReady||!P[i].available?"disabled":""}><span>${!catalogReady?"جاري التحميل…":P[i].available?"ضيف للسلة":"نفد"}</span><b>${P[i].price_confirmed===false?"":egp(P[i].p)}</b></button></div></div>`).join("")}</div>`};
+$("main").innerHTML=`<h2 class="mh">المنيو</h2><div class="cr">${CATS.map(c=>`<button class="cc" data-cat="${c}" aria-pressed="${c===mcat}">${c}</button>`).join("")}</div><div class="mg">${!L.length?"<p>مفيش صنف بالاسم ده، جرّب كلمة تانية.</p>":""}${L.map(i=>`<div class="mc" data-p="${i}"><img loading="lazy" decoding="async" src="${P[i].i}" alt="${escapeMenu(P[i].b)}"><h3>${escapeMenu(P[i].b)}</h3><p>${escapeMenu(P[i].d)}</p><button class="det" data-open="${i}">تفاصيل ›</button><div class="sz"><button data-a="${i}" ${!catalogReady||!P[i].available?"disabled":""}><span>${!catalogReady?"جاري التحميل…":P[i].available?"ضيف للسلة":"نفد"}</span><b>${P[i].price_confirmed===false?"":egp(P[i].p)}</b></button></div></div>`).join("")}</div>`};
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("[data-cat]");if(c){mcat=c.dataset.cat;draw();return}const m=e.target.closest&&e.target.closest(".mc[data-p]");if(m&&!e.target.closest("button"))location.hash="p-"+m.dataset.p});
 draw();cart();step(false);route();setLang();
 new MutationObserver(apply).observe(document.body,{childList:true,subtree:true,characterData:true});
@@ -448,7 +448,7 @@ new MutationObserver(()=>{if(calm)return;let n=0;const now=new Map();q("#rows").
 if(!seen.has(k)){r.classList.add("rin");r.style.setProperty("--rd",n++*70+"ms")}else if(seen.get(k)!==v)o.classList.add("qb")});seen=now}).observe(q("#rows"),{childList:true});
 let lt="";new MutationObserver(()=>{const t=nd(q("#tot").textContent);if(t===lt)return;const first=lt==="";lt=t;if(first||calm||!d.open)return;const e=q("#tot");e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash")}).observe(q("#tot"),{childList:true,characterData:true,subtree:true});
 document.addEventListener("click",e=>{if(calm||!e.target.closest("#go,#back"))return;[...d.children].forEach(c=>{if(!c.hidden&&c.id!=="x"&&c.id!=="pg"&&c.tagName!=="STYLE"){c.classList.remove("stin");void c.offsetWidth;c.classList.add("stin")}})});
-const P_=window.P||null;const ttl=()=>{const m=/^#p-([0-7])$/.exec(location.hash);try{document.title=m?(en?(P[+m[1]].ne||tr(P[+m[1]].b)):P[+m[1]].b)+" | Sweet Station":(en?"Sweet Station | Order Online":"Sweet Station | اطلب أونلاين")}catch(e){}};window.updateStoreTitle=ttl;addEventListener("hashchange",ttl);ttl();
+const P_=window.P||null;const ttl=()=>{const m=/^#p-(0|[1-9]\d*)$/.exec(location.hash);try{document.title=m&&Number.isSafeInteger(+m[1])&&+m[1]<P.length?(en?(P[+m[1]].ne||tr(P[+m[1]].b)):P[+m[1]].b)+" | Sweet Station":(en?"Sweet Station | Order Online":"Sweet Station | اطلب أونلاين")}catch(e){}};window.updateStoreTitle=ttl;addEventListener("hashchange",ttl);ttl();
 const tb=()=>document.querySelectorAll("#main .mc[data-p]:not([tabindex])").forEach(c=>{c.tabIndex=0;c.setAttribute("role","link")});new MutationObserver(tb).observe(q("#main"),{childList:true});tb();
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("mc")&&e.target.dataset.p!==undefined)location.hash="p-"+e.target.dataset.p});
 }catch(e){}})();
