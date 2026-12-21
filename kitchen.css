@@ -10,3 +10,5 @@
 @media print{.admin-print .print-brand{display:flex;align-items:center;gap:10px}.admin-print .print-logo{display:block;width:auto;height:48px;max-width:80px;object-fit:contain;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 /* More legible admin surfaces on desktop and mobile. */
 .login input,.kitchen-tools input{background:#fffcfd}.login button.primary{min-height:44px}.card{transition:box-shadow .18s,border-color .18s}.card:hover{border-color:#dec6d0;box-shadow:0 14px 36px #42152618}.badge{border:1px solid #efdfca}.badge.ready{border-color:#cce9d3}.actions button{min-height:42px}.actions button:hover:not(:disabled){border-color:#b46f87}.header-links a,.lang-switch{min-height:42px;display:inline-flex;align-items:center;justify-content:center}@media(max-width:450px){.header-links{width:100%}.header-links a,.header-links button{flex:1 1 auto;text-align:center}.actions button{flex:1 1 auto}}@media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+.session-loading{max-width:490px;margin:7vh auto;padding:24px;color:#745e67;background:#fff;border:1px solid #efe3e7;border-radius:18px;text-align:center}
