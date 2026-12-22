@@ -1,5 +1,7 @@
 // Additional staff-area translations. Business data entered by staff is not translated.
 window.AdminTranslations={
+'ربط المنتج بالوصفة والمخزن':'Link product to recipe and inventory','منتجات مرتبطة بهذه الوصفة: ':'Products linked to this recipe: ','راجع حالة كل ربط ومقداره في المخزن.':'Review each link and its yield in Inventory.','ربط الوصفة بمنتج من المنيو':'Link recipe to a menu product',
+
 'عند بدء التحضير يُسجل استهلاك الخامات للطلب المؤهل إذا كان خصم المخزن مفعّلًا. إلغاء الطلب يحذفه نهائيًا ولا يعيد الاستهلاك تلقائيًا.':'Starting preparation records ingredient consumption for eligible orders if inventory deductions are active. Cancelling permanently deletes the order and does not automatically restore consumption.',
 
 'تعديل الحالة والدفع':'Edit order and payment status','احفظ أو الغِ تعديلات تفاصيل الطلب قبل تعديل الحالة.':'Save or discard the order details edits before changing the status.','احفظ أو الغِ تعديل الحالة قبل تعديل تفاصيل الطلب.':'Save or discard the status edits before changing order details.',
