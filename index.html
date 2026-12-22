@@ -249,7 +249,7 @@ go.onclick=()=>step(true);back.onclick=()=>step(false);$("d").addEventListener("
 const draw3=cart;cart=()=>{draw3();if(co.hidden)go.hidden=!total()};
 [["nm","name"],["ph","tel"],["ad","street-address"]].forEach(([i,a])=>$(i).autocomplete=a);
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-if(!calm){const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.2});document.querySelectorAll("details,#faq,footer").forEach(x=>{x.classList.add("rv");io.observe(x)})}
+if(!calm&&"IntersectionObserver" in window){const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.2});document.querySelectorAll("details,#faq,footer").forEach(x=>{x.classList.add("rv");io.observe(x)})}
 document.addEventListener("click",e=>{if(e.target.dataset?.a){const n=$("n");n.classList.remove("bump");void n.offsetWidth;n.classList.add("bump")}});
 const menu=o=>{$("nav").classList.toggle("open",o);$("mb").setAttribute("aria-expanded",o)};
 $("mb").onclick=()=>menu(!$("nav").classList.contains("open"));$("nav").onclick=()=>menu(false);
@@ -287,7 +287,7 @@ im.style.transform=`scale(${.86+.14*cl((vh-im.getBoundingClientRect().top)/(vh*.
 pv.querySelectorAll(".wd").forEach(w=>{w.style.opacity=.16+.84*cl((vh*.88-w.getBoundingClientRect().top)/(vh*.35),0,1)});
 q(".anav").classList.toggle("sb",q("#pvbuy2").getBoundingClientRect().bottom<56)};
 pv.onscroll=()=>requestAnimationFrame(f);
-const io=new IntersectionObserver(l=>l.forEach(y=>{if(y.isIntersecting){y.target.classList.add("in");io.unobserve(y.target)}}),{root:pv,threshold:.15});pv.querySelectorAll(".rv").forEach(y=>io.observe(y));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(l=>l.forEach(y=>{if(y.isIntersecting){y.target.classList.add("in");io.unobserve(y.target)}}),{root:pv,threshold:.15});pv.querySelectorAll(".rv").forEach(y=>io.observe(y))}else pv.querySelectorAll(".rv").forEach(y=>y.classList.add("in"));
 pv.hidden=false;pv.scrollTop=0;document.body.style.overflow="hidden";upd();pv.classList.remove("in");void pv.offsetWidth;pv.classList.add("in");f()}
 function route(){const m=/^#p-(0|[1-9]\d*)$/.exec(location.hash);if(m&&Number.isSafeInteger(+m[1])&&+m[1]<P.length)showP(+m[1]);else{pv.hidden=true;document.body.style.overflow=""}}
 addEventListener("hashchange",route);
@@ -348,11 +348,10 @@ header.sc{box-shadow:0 6px 24px #5016281f}.spk{position:fixed;z-index:30;width:7
 }</style>
 <script id="anim-js">
 (function(){try{
-document.documentElement.classList.add("ja");
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches,q=s=>document.querySelector(s);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
-const scan=()=>document.querySelectorAll("#main .mc:not([data-r])").forEach((c,i)=>{c.dataset.r=1;c.style.setProperty("--d",(i%4)*80+"ms");calm?c.classList.add("in"):io.observe(c)});
-new MutationObserver(scan).observe(q("#main"),{childList:true});scan();
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
+const scan=()=>document.querySelectorAll("#main .mc:not([data-r])").forEach((c,i)=>{c.dataset.r=1;c.style.setProperty("--d",(i%4)*80+"ms");calm||!io?c.classList.add("in"):io.observe(c)});
+new MutationObserver(scan).observe(q("#main"),{childList:true});if(io)document.documentElement.classList.add("ja");scan();
 if(fine&&!calm){let t=null;const rs=c=>{c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")};
 document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".mc");if(t&&t!==c){rs(t);t=null}if(!c)return;t=c;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--ry",(x*10).toFixed(1)+"deg");c.style.setProperty("--rx",(-y*10).toFixed(1)+"deg")})}
 const lp=q(".lp"),hd=q("header");let tk=0;
@@ -383,8 +382,8 @@ if(lp&&fine&&!calm){lp.addEventListener("pointermove",e=>{const r=lp.getBounding
 const tk=q(".tick>div"),an=tk&&tk.getAnimations&&tk.getAnimations()[0];
 if(an&&!calm){let rate=1,tg=1,ly=scrollY,lt=performance.now(),on=false;const loop=()=>{rate+=(tg-rate)*.08;tg+=(1-tg)*.04;an.playbackRate=rate;if(Math.abs(rate-1)>.02||Math.abs(tg-1)>.02)requestAnimationFrame(loop);else{an.playbackRate=1;on=false}};
 addEventListener("scroll",()=>{const n=performance.now(),v=Math.abs(scrollY-ly)/Math.max(8,n-lt);ly=scrollY;lt=n;tg=Math.max(tg,Math.min(8,1+v*.5));if(!on){on=true;requestAnimationFrame(loop)}},{passive:true})}
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io2.unobserve(e.target)}}),{threshold:.4});
-const sc2=()=>document.querySelectorAll(".mh:not([data-h]),#faq:not([data-h])").forEach(h=>{h.dataset.h=1;calm?h.classList.add("in"):io2.observe(h)});
+const io2="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io2.unobserve(e.target)}}),{threshold:.4}):null;
+const sc2=()=>document.querySelectorAll(".mh:not([data-h]),#faq:not([data-h])").forEach(h=>{h.dataset.h=1;calm||!io2?h.classList.add("in"):io2.observe(h)});
 new MutationObserver(sc2).observe(q("#main"),{childList:true});sc2();
 document.addEventListener("pointerdown",e=>{if(calm)return;const b=e.target.closest&&e.target.closest(".w,.sz button,.cc,.seg button,.qty button");if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement("span");s.className="rip";s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(s);setTimeout(()=>s.remove(),650)});
 const pv=q("#pv");if(pv)pv.addEventListener("scroll",()=>pv.style.setProperty("--sp",(pv.scrollTop/Math.max(1,pv.scrollHeight-pv.clientHeight)).toFixed(3)),{passive:true});
