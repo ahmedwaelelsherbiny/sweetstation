@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id), T=s=>window.AdminI18n?AdminI18n.t(s):s;
-let token='',data=null,busy=false,controls=null,streamPending=false,stopIdle=null,stopWatch=null,selectedBarcode='',editingPackage=null,dirty=false,productValue='',recipeValue='',lastStockUpdate=null;
+let token='',data=null,busy=false,controls=null,streamPending=false,stopIdle=null,stopWatch=null,selectedBarcode='',editingPackage=null,dirty=false,productValue='',recipeValue='',lastStockUpdate=null,initialAnchor=true;
 const key='ss_inventory_pending_v1';
 function readPending(){try{return JSON.parse(sessionStorage.getItem(key)||'null')}catch(_){return null}}
 function writePending(value){if(value)sessionStorage.setItem(key,JSON.stringify(value));else sessionStorage.removeItem(key);$('pending-box').hidden=!value}
@@ -12,7 +12,7 @@ function validPositive(x,max=1000000){let s=String(x).trim();if(!/^(?:\d{1,7})(?
 async function rpc(name,args={}){if(!token)throw Error(T('انتهت الجلسة. سجل الدخول مرة أخرى.'));return SweetBackend.call('/rest/v1/rpc/'+name,args,token)}
 async function run(name,args){if(busy)throw Error(T('انتظر حتى تنتهي العملية الحالية.'));busy=true;try{return await rpc(name,args)}finally{busy=false}}
 function stopCamera(){streamPending=false;if(controls){controls.stop();controls=null}const video=$('video');if(video.srcObject){video.srcObject.getTracks().forEach(t=>t.stop());video.srcObject=null}$('camera').hidden=true}
-async function load(){const result=await run('ss_inventory_data');if(!result||!Array.isArray(result.materials)||!Array.isArray(result.recipes)||!Array.isArray(result.packages)||!Array.isArray(result.menu)||!Array.isArray(result.mappings)||!Array.isArray(result.movements)||!Array.isArray(result.reviews))throw Error(T('تعذر قراءة بيانات المخزن.'));data=result;lastStockUpdate=new Date();render();}
+async function load(){const result=await run('ss_inventory_data');if(!result||!Array.isArray(result.materials)||!Array.isArray(result.recipes)||!Array.isArray(result.packages)||!Array.isArray(result.menu)||!Array.isArray(result.mappings)||!Array.isArray(result.movements)||!Array.isArray(result.reviews))throw Error(T('تعذر قراءة بيانات المخزن.'));data=result;lastStockUpdate=new Date();render();if(initialAnchor){initialAnchor=false;const id=location.hash.slice(1);if(['material-setup','product-linking'].includes(id))$(id).scrollIntoView({block:'start'})}}
 function fill(select,rows,value,label,placeholder){let old=select.value;select.replaceChildren();const o=el('option',T(placeholder));o.value='';select.append(o);rows.forEach(row=>{const option=safe(el('option',label(row)));option.value=value(row);select.append(option)});if([...select.options].some(o=>o.value===old))select.value=old;}
 function line(parent,left,right){const row=el('div');row.className='inventory-line';row.append(safe(el('span',left)),safe(el('strong',right)));parent.append(row)}
 function render(){if(!data)return;const materials=data.materials;
