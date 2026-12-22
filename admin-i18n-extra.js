@@ -1,5 +1,7 @@
 // Additional staff-area translations. Business data entered by staff is not translated.
 window.AdminTranslations={
+'تكلفة المنتجات':'Product costs','تكلفة الخامات':'Ingredient cost','سجّل أسعار الخامات وراجع تكلفة الوصفات وهامش المنتجات.':'Set material prices and review recipe costs and product contribution.','افتح التكلفة ←':'Open costs →','تكلفة المنتجات وهامش الطلبات ←':'Product costs and order contribution →','أسعار الخامات والربح قبل المصاريف الأخرى':'Material costs and contribution before other expenses',
+
 'ربط المنتج بالوصفة والمخزن':'Link product to recipe and inventory','منتجات مرتبطة بهذه الوصفة: ':'Products linked to this recipe: ','راجع حالة كل ربط ومقداره في المخزن.':'Review each link and its yield in Inventory.','ربط الوصفة بمنتج من المنيو':'Link recipe to a menu product',
 
 'عند بدء التحضير يُسجل استهلاك الخامات للطلب المؤهل إذا كان خصم المخزن مفعّلًا. إلغاء الطلب يحذفه نهائيًا ولا يعيد الاستهلاك تلقائيًا.':'Starting preparation records ingredient consumption for eligible orders if inventory deductions are active. Cancelling permanently deletes the order and does not automatically restore consumption.',
