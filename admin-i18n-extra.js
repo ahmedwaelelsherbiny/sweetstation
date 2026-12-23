@@ -1,5 +1,7 @@
 // Additional staff-area translations. Business data entered by staff is not translated.
 window.AdminTranslations={
+'إضافة مرتبات':'Add salaries','مرتبات':'Salaries','استبدال البند الحالي بالمرتبات؟':'Replace the current expense category with salaries?',
+
 'المبيعات حسب تاريخ إنشاء الطلب بتوقيت القاهرة، وليس تاريخ الدفع، وتشمل الطلبات التي حالتها حاليًا مدفوع مؤكد. المصاريف والهدر حسب تاريخهما. لا تُحسب الضرائب أو الإهلاك تلقائيًا؛ هذه ليست قائمة أرباح محاسبية معتمدة.':'Sales use order creation date in Cairo, not payment date, and include orders currently marked confirmed paid. Expenses and waste use their recorded dates. Taxes and depreciation are not calculated automatically; this is not a certified accounting statement.',
 'الخامة أو سعرها اتغير؛ حدّث البيانات':'The material or price changed; refresh the data',
 
