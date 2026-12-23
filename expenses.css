@@ -6,3 +6,6 @@
 .waste-entry{padding:12px 0;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.waste-entry p{margin:0;overflow-wrap:anywhere}.waste-entry button{flex:none}
 
 .finance-block summary{font-size:20px;font-weight:800;cursor:pointer;color:#61213a}
+
+/* Merged into sales.html: the finance catalogue section lives below the sales report. */
+.finance-merge{margin-top:34px;scroll-margin-top:70px;border-top:1px solid #eadfe4;padding-top:6px}
