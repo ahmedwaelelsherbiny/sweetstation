@@ -1,2 +1,10 @@
 .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}.product-form{background:white;border:1px solid #ecdce1;border-radius:18px;padding:18px;display:grid;gap:10px}.product-form h3{margin:0}.product-form img{width:100%;height:170px;object-fit:cover;border-radius:12px;background:#f8edf0}.product-form label{display:grid;gap:4px;font-size:14px;font-weight:700}.product-form input:not([type=checkbox]),.product-form textarea{width:100%;font:inherit;padding:9px;border:1px solid #d8c5cd;border-radius:8px;min-width:0}.product-form .inline{display:flex;align-items:center;gap:8px}.product-form button{width:100%}.product-form .status{min-height:1.3em;font-size:14px;overflow-wrap:anywhere}.product-form .warning{color:#a13f24}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.hint{color:#735864}.product-form textarea{min-height:68px;resize:vertical}
 .product-recipe-link{display:inline-block;color:#7d304c;font-weight:700;margin:4px 0 12px;text-decoration:underline;text-underline-offset:3px}.product-recipe-link:focus-visible{outline:3px solid #c77990;outline-offset:3px}
+
+.add-product{background:white;border:1px solid #ecdce1;border-radius:18px;padding:16px 18px;margin:0 0 16px}
+.add-product>summary{cursor:pointer;font-weight:800;color:#6f1d36}
+.add-product[open]>summary{margin-bottom:12px}
+.add-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.add-grid label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.add-grid label.inline{display:flex;align-items:center;gap:8px}
+.add-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
