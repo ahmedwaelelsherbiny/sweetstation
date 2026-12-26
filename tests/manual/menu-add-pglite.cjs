@@ -11,7 +11,7 @@ create table storage.buckets(id text primary key,name text,public bool,file_size
 create table storage.objects(bucket_id text,name text);
 alter table storage.objects enable row level security;`);
 await db.exec(fs.readFileSync('supabase/schema.sql','utf8'));
-for(const f of fs.readdirSync('supabase/migrations').filter(f=>/^2026122000(0[1-9]|1[1-9]|20|21|22|23|24|25)/.test(f)).sort())await db.exec(fs.readFileSync('supabase/migrations/'+f,'utf8'));
+for(const f of fs.readdirSync('supabase/migrations').filter(f=>f!=='202612200010_order_alert.sql').sort())await db.exec(fs.readFileSync('supabase/migrations/'+f,'utf8'));
 const q=async(s,a=[])=>(await db.query(s,a)).rows;
 const uid=crypto.randomUUID();
 await db.exec(`insert into auth.users values('${uid}');insert into sweetstation.staff values('${uid}');select set_config('request.jwt.claim.sub','${uid}',false)`);
@@ -52,7 +52,8 @@ await db.exec(`select set_config('request.jwt.claim.sub','${uid}',false)`);
 const prices=(await q(`select jsonb_agg(price order by item_index) j from sweetstation.menu`))[0].j;
 const names=(await q(`select jsonb_agg(display_name order by item_index) j from sweetstation.menu`))[0].j;
 const cart13=()=>{const a=Array(13).fill(0);a[0]=1;return a};
-const base={name:'عميل',phone:'01000000000',way:'استلام',pay:'كاش عند الاستلام',notes:'',q:cart13(),expectedPrices:prices,expectedNames:names,expectedSubtotal:'0'};
+const scheduleDate=(await q(`select ((now() at time zone 'Africa/Cairo')::date + 2)::text d`))[0].d;
+const base={name:'عميل',phone:'01000000000',way:'استلام',pay:'كاش عند الاستلام',notes:'',deliveryDate:scheduleDate,deliveryTime:'18:30',q:cart13(),expectedPrices:prices,expectedNames:names,expectedSubtotal:'0'};
 const id=()=>crypto.randomUUID();
 await assert.rejects(q(`select public.ss_create_order($1,$2::jsonb)`,[id(),JSON.stringify({...base,q:Array(14).fill(0)})]),/السلة غير صالحة/);
 await assert.rejects(q(`select public.ss_create_order($1,$2::jsonb)`,[id(),JSON.stringify({...base,expectedPrices:prices.slice(0,11)})]),/الأسعار غير صالحة/);

@@ -13,7 +13,7 @@ const translations={
  'الحالة بتتحدث كل 15 ثانية والصفحة مفتوحة. تأكيد الدفع والتحويلات بيتم يدويًا من المحل.':'The status updates every 15 seconds while this page is open. Payments and transfers are confirmed manually by the shop.',
  'لو كنت طلبت من نفس المتصفح، بنحاول نعرض آخر رقم طلب محفوظ على الجهاز. لو مسحت بيانات المتصفح، استخدم الرقم اللي احتفظت بيه.':'If you ordered in this browser, we try to show the last order number saved on this device. If you cleared browser data, use your saved order number.',
  'جديد':'New', 'قيد التحضير':'In preparation', 'جاهز':'Ready', 'تم التسليم':'Delivered', 'ملغي':'Cancelled',
- 'تاريخ الطلب: ':'Order date: ', 'آخر تحديث: ':'Last updated: ',
+ 'تاريخ الطلب: ':'Order date: ', 'ميعاد التسليم: ':'Delivery appointment: ', 'آخر تحديث: ':'Last updated: ',
  'مش قادرين نلاقي الطلب. تأكد من رابط التتبع وحاول تاني.':'We could not find the order. Check your private link and try again.',
  'اكتب رقم الطلب كاملًا زي ما ظهر بعد التأكيد.':'Enter the complete order number shown after confirmation.',
  'جاري البحث عن الطلب…':'Looking up your order…',

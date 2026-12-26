@@ -35,6 +35,10 @@ The database has a basic ten-minute volume cap (30 new orders overall and 3 per 
 * Staff can filter and search the latest 200 orders only. Counts and search are derived from those loaded records, not a historical or storewide report. Access remains limited to authorized staff, all of whom can see full customer details. The page refreshes every 15 seconds while open, not push notifications, and should not be relied on for out-of-browser alerts.
 * Functionality was tested with a rolled-back synthetic order against the project's database and automated UI tests. The actual browser-to-Supabase flow still needs a real-world synthetic test; do not interpret database tests as proof of browser networking, CORS or real payments.
 
+### جدولة التسليم
+
+الهجرة `supabase/migrations/202612200026_order_schedule.sql` تضيف `delivery_date` و`delivery_time` كحقول nullable للطلبات القديمة. الطلبات الجديدة لازم ترسل `deliveryDate` و`deliveryTime`، والوقت بين 12:00 ظهرًا و24:00 (منتصف الليل) بتوقيت `Africa/Cairo`؛ `00:00` تُحوّل إلى نهاية اليوم `24:00`. في يوم التسليم نفسه يقفل استقبال طلبات جديدة للتوصيل والاستلام عند 12:00 ظهرًا، لكن إعادة إرسال نفس `request_id` وبيانات الطلب الأصلية ترجع الإيصال قبل تطبيق القفل. الطلبات القديمة بغیر موعد تفضل `NULL` وتظل قابلة للعرض والتتبع وإعادة المحاولة. الموظف يرى الموعد في المطبخ والمبيعات والفاتورة والتتبع، وليس لديه حقل لتعديله. انشر واجهة Checkout الجديدة قبل تطبيق الهجرة على المشروع الحي حتى لا تُرفض الطلبات من الواجهة القديمة.
+
 ### تعديل الطلب من المبيعات
 
 الموظف المصرّح له يستطيع تعديل بيانات العميل وكميات الأصناف وأسعارها من آخر 200 طلب في صفحة المبيعات. السعر المعدّل يخص الطلب فقط ولا يغيّر أسعار المنيو. يحسب الخادم الإجمالي مع رسوم التوصيل الموجودة، ويتحقق من رقم نسخة الطلب لتجنب الكتابة فوق تعديل آخر. لو تغيرت الأصناف أو الأسعار في طلب مؤكد الدفع، ترجع حالة الدفع إلى «بانتظار المراجعة» لتأكيدها من جديد. تُحفظ نسخة قبل وبعد التعديل في سجل خاص غير متاح للوصول المباشر من حسابات الموقع؛ السجل يحتوي بيانات الطلب الشخصية ويجب التعامل معه وفق سياسة الاحتفاظ بالبيانات.
