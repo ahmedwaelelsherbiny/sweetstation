@@ -1,0 +1,21 @@
+/* Staff forms on phones: native date controls need more room, and actions
+   should be easy to tap without changing the desktop layout. */
+.login button.primary{margin-top:22px;min-height:44px}
+
+@media(max-width:600px){
+ .login{margin:20px auto}
+ .login label{margin-top:20px}
+ .login input{min-height:48px}
+ .login button.primary{display:block;width:100%;min-height:48px}
+ .report-form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
+ .report-form label{width:100%;min-width:0;flex:none}
+ .report-form input,.report-form button{width:100%;min-width:0;max-width:100%;min-height:48px}
+ .report-form button{margin-top:2px}
+ .expense-form{grid-template-columns:minmax(0,1fr);row-gap:18px}
+ .expense-form label{min-width:0;gap:8px}
+ .expense-form input,.expense-form select{display:block;min-width:0;max-width:100%;min-height:48px;line-height:1.4}
+ .expense-form .wide{grid-column:auto}
+ .expense-form .form-actions{flex-wrap:wrap}
+ .expense-form .form-actions button{flex:1 1 160px;min-height:48px}
+ .sales-head>div,.finance-title>div,.panel-head>div{min-width:0}
+}
