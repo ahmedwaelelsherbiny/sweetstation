@@ -55,3 +55,12 @@ window.AdminTranslations={
 'المبيعات المدفوعة − تكلفة المنتجات − المصاريف الأخرى − الهدر؛ والإهلاك داخل المصاريف الأخرى':'Paid sales − product costs − other expenses − waste; depreciation is included in other expenses',
 'أرقام طريقة الشراء تشمل غير المدفوع وتستبعد التوصيل. صافي الربح يعتمد على المدفوع مؤكدًا فقط. المبيعات حسب تاريخ إنشاء الطلب بتوقيت القاهرة وليست حسب تاريخ التحصيل. النتائج تقديرية ولا تُحسب الضرائب تلقائيًا؛ الإهلاك يُسجّل يدويًا ويُخصم مرة واحدة داخل المصاريف الأخرى.':'Purchase-basis figures include unpaid sales and exclude delivery. Net profit uses only confirmed-paid orders. Sales use order creation dates in Cairo, not payment dates. Results are estimates; taxes are not calculated automatically. Depreciation is entered manually and deducted once within other expenses.'
 };
+
+Object.assign(window.AdminTranslations,{
+'فترات سريعة':'Quick periods','اليوم فقط':'Today','آخر ٧ أيام':'Last 7 days','آخر ٣٠ يومًا':'Last 30 days','هذا الشهر':'This month',
+'نظرة سريعة على المبيعات':'Sales overview','نسبة التحصيل':'Collection rate','الطلبات الملغاة':'Cancelled orders',
+'حركة المبيعات اليومية':'Daily sales trend','قيمة المنتجات والمدفوع حسب يوم إنشاء الطلب.':'Product value and confirmed payments by order creation day.',
+'ملخص طرق الدفع':'Payment methods overview','نسبة كل طريقة من المدفوع المؤكد.':'Share of confirmed payments by method.',
+'مفيش بيانات كافية للرسم في الفترة دي.':'Not enough data to chart this period.','يعرض الرسم آخر ١٤ يومًا؛ الجدول يشمل الفترة كاملة.':'The chart shows the latest 14 days; the table includes the full period.',
+'نظرة سريعة على الطلبات':'Orders overview','ملخص لحالات آخر ٢٠٠ طلب قبل التعديل.':'Status summary for the latest 200 orders before editing.'
+});
