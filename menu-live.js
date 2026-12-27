@@ -36,7 +36,7 @@ async function refresh(){
   while(P.length>rows.length){P.pop();Q.pop();baseline.pop();if(loaded)changed=true}
   rows.forEach(r=>{
    if(r.item_index>=P.length){P.push({c:String(r.category).trim(),n:'',ne:'',b:'',d:'',p:0,i:'',available:false,price_confirmed:false,editorial:false,rich:false});Q.push(0);baseline.push({name:'',description:'',image:''});if(loaded)changed=true}
-   const p=P[r.item_index],d=r.description_ar??baseline[r.item_index].description,image=r.image_path?base+'/storage/v1/object/public/menu-images/'+r.image_path:baseline[r.item_index].image; if(loaded&&(p.p!==r.price||p.available!==(r.available&&r.price_confirmed)||p.n!==r.name_ar||p.ne!==r.name_en||p.d!==d||p.i!==image))changed=true;
+   const p=P[r.item_index],d=r.description_ar??baseline[r.item_index].description,image=r.image_path?base+'/storage/v1/object/public/menu-images/'+r.image_path:(baseline[r.item_index].image||(r.item_index>=BASE?'assets/products/product-placeholder.svg':'')); if(loaded&&(p.p!==r.price||p.available!==(r.available&&r.price_confirmed)||p.n!==r.name_ar||p.ne!==r.name_en||p.d!==d||p.i!==image))changed=true;
    p.n=p.b=r.name_ar;p.ne=r.name_en;p.d=d;p.p=r.price;p.available=r.available&&r.price_confirmed;p.price_confirmed=r.price_confirmed;
    if(r.category)p.c=String(r.category).trim();
    p.editorial=r.item_index<BASE&&r.item_index<8&&r.name_ar===baseline[r.item_index].name&&d===baseline[r.item_index].description;
