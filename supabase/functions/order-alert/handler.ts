@@ -1619,11 +1619,15 @@ async function handleRequest(request, supplied = null) {
   const order = payload && payload.order;
   if (!validOrder(order)) return new Response("Invalid order", { status: 400 });
   try {
+    const dependencies =
+      supplied && typeof supplied.loadDependencies === "function"
+        ? await supplied.loadDependencies()
+        : supplied || (await loadPdfDependencies());
     const pdf =
       supplied && supplied.pdf
         ? supplied.pdf
         : await makeInvoice({
-            ...(supplied || (await loadPdfDependencies())),
+            ...dependencies,
             fontBytes: decodeFont(),
             order,
           });

@@ -96,4 +96,36 @@ const bytes = new Uint8Array(await attachment.arrayBuffer());
 equal(new TextDecoder().decode(bytes.slice(0, 8)), "%PDF-1.3", "PDF signature");
 ok(bytes.byteLength > 1000, "generated PDF is unexpectedly small");
 
+// The hosted bootstrap supplies dependencies through a lazy callback. Verify
+// that path as well as the legacy empty-payload path, which must not load PDF
+// dependencies or generate an invoice.
+const callbackRequest = new Request("https://example.invalid/order-alert", {
+  method: "POST",
+  headers: { "x-order-alert-secret": "private", "content-type": "application/json" },
+  body: JSON.stringify({ order }),
+});
+const callbackResponse = await api.handleRequest(callbackRequest, {
+  loadDependencies: async () => ({ PDFDocument, reshaper, bidiFactory }),
+});
+equal(callbackResponse.status, 200, "hosted dependency callback status");
+equal(calls.length, 2, "hosted dependency callback Telegram call count");
+ok(calls[1].url.endsWith("/sendDocument"), "hosted callback must use sendDocument");
+
+let legacyLoaderCalls = 0;
+const legacyRequest = new Request("https://example.invalid/order-alert", {
+  method: "POST",
+  headers: { "x-order-alert-secret": "private", "content-type": "application/json" },
+  body: "{}",
+});
+const legacyResponse = await api.handleRequest(legacyRequest, {
+  loadDependencies: async () => {
+    legacyLoaderCalls += 1;
+    return { PDFDocument, reshaper, bidiFactory };
+  },
+});
+equal(legacyResponse.status, 200, "legacy alert status");
+equal(legacyLoaderCalls, 0, "legacy alert must not load PDF dependencies");
+equal(calls.length, 3, "legacy Telegram call count");
+ok(calls[2].url.endsWith("/sendMessage"), "legacy alert must use sendMessage");
+
 console.log("order-alert invoice: ALL ASSERTIONS PASSED");
