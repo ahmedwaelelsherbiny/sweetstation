@@ -51,6 +51,10 @@ test('formats appointments without changing their stored 24-hour meaning', () =>
     time.formatAppointment('2026-12-21', '24:00', 'ar'),
     '2026-12-21 · ١٢:٠٠ ص (منتصف الليل) · Africa/Cairo'
   );
+  assert.equal(
+    time.formatAppointment('2026-12-21', '24:00', 'ar', { arabicDigits: false }),
+    '2026-12-21 · 12:00 ص (منتصف الليل) · Africa/Cairo'
+  );
 });
 
 test('checkout uses required time choices instead of a free-text time field', () => {
