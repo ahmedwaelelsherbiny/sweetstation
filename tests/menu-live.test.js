@@ -16,7 +16,7 @@ test('staff-added products append with their category and join the live filter',
  const d={rows:[...rows(),extra]},h=setup(d);await tick();
  assert.equal(h.ctx.catalogReady,true);
  assert.equal(h.P.length,12);assert.equal(h.Q.length,12);
- assert.equal(h.P[11].n,'كيك شوكولاتة');assert.equal(h.P[11].c,'كيك شوكولاتة');assert.equal(h.P[11].p,450);assert.equal(h.P[11].available,true);
+ assert.equal(h.P[11].n,'كيك شوكولاتة');assert.equal(h.P[11].c,'كيك شوكولاتة');assert.equal(h.P[11].p,450);assert.equal(h.P[11].available,true);assert.equal(h.P[11].i,'assets/products/product-placeholder.svg');
  assert.deepEqual(Array.from(h.ctx.CATS),['الكل','كيك شوكولاتة']);
  assert.deepEqual(h.asideButtons.map(b=>b.textContent),['الكل','كيك شوكولاتة']);
  assert.equal(h.asideButtons[1].dataset.c,'كيك شوكولاتة');
