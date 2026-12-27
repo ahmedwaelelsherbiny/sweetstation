@@ -10,7 +10,7 @@ const originals=[];const seen=new WeakSet();
 function collect(node){if(!node)return;if(node.nodeType===3){const parent=node.parentElement;if(!parent||parent.closest('[data-i18n-ignore]')||/^(SCRIPT|STYLE)$/.test(parent.tagName)||!node.nodeValue.trim()||seen.has(node))return;seen.add(node);originals.push([node,node.nodeValue]);translateNode(node,node.nodeValue);return}if(node.nodeType!==1)return;if(node.closest('[data-i18n-ignore]')||/^(SCRIPT|STYLE)$/.test(node.tagName))return;const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode()))collect(n)}
 const attrs=[];document.querySelectorAll('[placeholder],[aria-label],[label],[alt],[title]').forEach(el=>['placeholder','aria-label','label','alt','title'].forEach(a=>{if(el.hasAttribute(a))attrs.push([el,a,el.getAttribute(a)])}));
 function digits(s){return String(s).replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632)))}
-function t(s){return digits(en?(dict[s]||s):s)}
+function t(s){const value=en?(dict[s]||s):s,text=String(value);if(!en&&/[٠-٩۰-۹0-9]{1,2}:[٠-٩۰-۹0-9]{2}(?::[٠-٩۰-۹0-9]{2})?\s*[مص]/.test(text))return text;return digits(text)}
 function translateNode(node,text){const key=text.trim();if(key&&dict[key])node.nodeValue=text.replace(key,t(key))}
 function apply(){document.title=t(originalTitle);document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';originals.forEach(([node,text])=>translateNode(node,text));attrs.forEach(([el,a,v])=>el.setAttribute(a,t(v)));const b=document.getElementById('admin-language');if(b){b.textContent=en?'العربية':'English';b.setAttribute('aria-label',en?'Switch to Arabic':'Switch to English')}}
 window.AdminI18n={t,isEnglish:()=>en};collect(document.body);apply();

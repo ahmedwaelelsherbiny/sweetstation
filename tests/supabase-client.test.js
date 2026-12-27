@@ -40,4 +40,13 @@ test('checkout sends the customer date and normalized appointment time',async()=
 test('checkout rejects an appointment outside noon to midnight before calling the backend',async()=>{let calls=0;const h=checkoutHarness(async()=>{calls++;return{}});h.fields.time.value='11:59';await h.fields.send.onclick();assert.equal(calls,0);assert.equal(h.q[0],1);assert.match(h.fields.st.textContent,/بين 12:00/)});
 test('checkout requires a delivery date and validates Cairo cutoff boundaries',()=>{const h=checkoutHarness(async()=>({}));assert.match(h.ctx.scheduleError('2026-12-20','18:30','2026-12-20T12:00:00+02:00',false),/قفل الحجز/);assert.match(h.ctx.scheduleError('2026-12-19','18:30','2026-12-20T09:00:00+02:00',false),/اليوم أو بعده/);assert.equal(h.ctx.scheduleError('2026-12-20','18:30','2026-12-20T12:00:00+02:00',true),'');assert.equal(h.ctx.scheduleError('2026-12-21','18:30','2026-12-20T11:59:59+02:00',false),'')});
 test('checkout treats 00:00 as the end-of-day midnight alias',async()=>{let sent;const h=checkoutHarness(async(_path,body)=>{sent=body.p_payload;return{id:body.p_request_id,total:140}});h.fields.time.value='00:00';await h.fields.send.onclick();assert.equal(sent.deliveryTime,'24:00')});
+test('checkout accepts 12-hour appointments but keeps normalized API values',async()=>{
+ for(const [input,expected] of [['06:30 PM','18:30'],['٠٦:٣٠ م','18:30'],['12:00 PM','12:00'],['12:00 AM','24:00']]){
+  let sent;const h=checkoutHarness(async(_path,body)=>{sent=body.p_payload;return{id:body.p_request_id,total:140}});h.fields.time.value=input;await h.fields.send.onclick();assert.equal(sent.deliveryTime,expected,input);
+ }
+});
+test('checkout displays 12-hour appointment labels and rejects pre-noon AM input',async()=>{
+ const h=checkoutHarness(async()=>({}));assert.match(h.ctx.scheduleLabel('2099-01-02','18:30'),/06:30 PM/);assert.doesNotMatch(h.ctx.scheduleLabel('2099-01-02','18:30'),/18:30/);assert.match(h.ctx.scheduleLabel('2099-01-02','24:00'),/12:00 AM/);
+ let calls=0;const blocked=checkoutHarness(async()=>{calls++;return{}});blocked.fields.time.value='11:59 AM';await blocked.fields.send.onclick();assert.equal(calls,0);assert.match(blocked.fields.st.textContent,/بين 12:00/);
+});
 test('checkout ignores duplicate clicks while the first request is pending',async()=>{let resolve,calls=0;const h=checkoutHarness((_path,body)=>{calls++;return new Promise(r=>{resolve=()=>r({id:body.p_request_id,total:140})})});const first=h.fields.send.onclick();const duplicate=h.fields.send.onclick();await duplicate;assert.equal(calls,1);assert.equal(h.fields.send.disabled,true);resolve();await first;assert.equal(calls,1);assert.equal(h.fields.send.disabled,false);assert.equal(h.q[0],0)});
