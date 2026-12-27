@@ -1,0 +1,49 @@
+/* Checkout UX enhancements. Kept separate from the store's legacy layers so
+   the existing cart scroll lock and product overlays keep their behavior. */
+#co{display:grid;gap:4px;min-width:0}
+#co[hidden]{display:none!important}
+.checkout-step-label{margin:4px 52px 8px 0;color:#806a73;font-size:16px;font-weight:700;line-height:1.4}
+#cart-title{overflow-wrap:anywhere}
+#sm{max-width:100%;overflow-wrap:anywhere}
+#sm>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.checkout-review{min-width:0;margin:8px 0 4px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.checkout-review h3{margin:0 0 4px;font-size:18px;line-height:1.4}
+.checkout-totals{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.checkout-totals>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-width:0;padding:4px 0}
+.checkout-totals>div>span{flex:1;min-width:0}
+.checkout-totals>div>b{min-width:0;text-align:end;font-weight:600;overflow-wrap:anywhere}
+.checkout-totals>div:last-child{padding-top:10px;font-size:17px;font-weight:800;color:var(--wine)}
+.checkout-review-note{margin:8px 0 0;color:#806a73;font-size:12px;line-height:1.6}
+.checkout-optional{margin:16px 0 4px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.checkout-optional summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700;cursor:pointer}
+.checkout-optional[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.checkout-optional label{display:block;margin:8px 0}
+.checkout-optional textarea{margin-top:8px}
+#co .checkout-label{margin-top:18px}
+#co input:not([type=radio]):not([type=checkbox]),#co textarea{min-height:48px}
+#co fieldset label{min-height:52px}
+#co button{min-height:44px}
+#pi,#schedule-hint{display:block;margin-top:8px;line-height:1.6;color:#806a73;overflow-wrap:anywhere}
+.checkout-field-error{margin:6px 0 0;color:#a32638;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.checkout-status-error{padding:10px 12px;border-radius:12px;background:#fff1f3;color:#8f2033;line-height:1.6;overflow-wrap:anywhere}
+#st:empty{display:none}
+#send{position:static}
+#send:disabled{opacity:.65;cursor:wait}
+#co input[aria-invalid=true],#co textarea[aria-invalid=true]{border-color:#a32638;background:#fff7f8}
+#co input:focus-visible,#co textarea:focus-visible,#co button:focus-visible,#co summary:focus-visible{outline:3px solid #cb809a;outline-offset:3px}
+@media(max-width:600px){
+ #d{width:100vw;max-width:100vw;border-radius:0;padding-inline:16px}
+ #co{gap:2px}
+ #d .r{flex-wrap:wrap;gap:8px;padding:14px 0}
+ #d .r>span{flex:1 1 120px}
+ #d .r>img{width:56px;height:56px}
+ #d .r button{width:44px;height:44px;min-width:44px;flex:none}
+ #d .r .rq{min-width:44px;text-align:center}
+ #co fieldset label{padding:12px}
+ #co #send{margin-top:18px}
+ .checkout-step-label{margin-inline-end:44px}
+ .checkout-review{padding:12px}
+ .checkout-totals>div{align-items:flex-start}
+}
+@media(max-width:360px){#d{padding-inline:12px}#d .r>span{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){#co *,#co{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

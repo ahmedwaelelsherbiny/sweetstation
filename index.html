@@ -139,7 +139,7 @@ aside{display:none!important}.wrap{padding:12px 12px 0;max-width:1112px}
 .dots{position:absolute;z-index:2;left:12px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:10px}.dots button{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:#d2d2d7;transition:height .3s,background .3s}.dots button.on{height:28px;background:#501628}
 @media(max-width:760px){.sgrid{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:12px;padding:30px 16px 88px}.simg{order:0;width:min(100%,36svh,320px)}.stx{gap:10px}.spanes{height:132px}.sp .ds{display:none}.sp h2{font-size:26px}.sp .tg{margin:0 0 6px}.buy{gap:8px;max-width:none}.buy .seg button{padding:9px 12px}.buy .lnk{display:none}.dots{left:50%;top:8px;translate:-50% 0;flex-direction:row}.dots button{width:9px;height:9px!important}.dots button.on{width:28px;height:9px!important}}
 @media(prefers-reduced-motion:reduce){.si,.sp,.dots button{transition:none}}
-}</style><link rel="manifest" href="manifest.webmanifest?v=3"><meta name="theme-color" content="#501628"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Sweet Station"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon-v3.png"><script src="pwa.js" defer></script><link rel="stylesheet" href="pwa.css"></head><body id="top">
+}</style><link rel="manifest" href="manifest.webmanifest?v=3"><meta name="theme-color" content="#501628"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Sweet Station"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon-v3.png"><script src="pwa.js" defer></script><link rel="stylesheet" href="pwa.css"><link rel="stylesheet" href="checkout-ux.css?v=1"></head><body id="top">
 <header><img class="mono" src="assets/app/s-mark.webp" width="239" height="260" alt="Sweet Station"><b>Sweet Station</b><button class="w" id="mb" aria-label="القائمة" aria-expanded="false">☰</button><nav id="nav"><a href="#top">الرئيسية</a><a href="#main">المنيو</a><a href="#faq">أسئلة شائعة</a><a href="track.html">تابع طلبك</a><a href="admin.html">دخول الإدارة</a></nav><button class="w" id="lang">EN</button><button class="w" id="open">السلة (<span id="n">0</span>)</button></header>
 <div class="note" id="demo" role="status"><span>التوصيل داخل المنصورة: ٢٠ جنيه</span> · <span>التحويل يتم تأكيده يدويًا</span></div>
 <div id="bar"><button class="w" id="open2"></button></div>
@@ -180,6 +180,7 @@ $("tot").textContent="المنتجات: "+egp(total())+(pick("way")==="توصي�
 document.onclick=e=>{const el=e.target.closest('[data-a],[data-m]');if(!el)return;const d=el.dataset;if(d.a!==undefined){const i=Number(d.a);if(Number.isInteger(i)&&i>=0&&i<Q.length){if(!catalogReady||P[i].available!==true){$("st").textContent="المنتج غير متاح حاليًا";return}if(Q[i]>=50){$("st").textContent="الحد الأقصى ٥٠ قطعة من كل صنف";return}Q[i]++;cart()}}if(d.m!==undefined){const i=Number(d.m);if(Number.isInteger(i)&&i>=0&&i<Q.length){Q[i]=Math.max(0,Q[i]-1);cart()}}};
 $("s").oninput=draw;$("open").onclick=$("open2").onclick=()=>$("d").showModal();$("x").onclick=()=>$("d").close();
 let orderAttempt=null;
+let orderSubmitting=false;
 function scheduleDigits(value){return String(value==null?'':value).replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632)))}
 function scheduleDateValid(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const y=Number(value.slice(0,4)),m=Number(value.slice(5,7)),d=Number(value.slice(8,10)),probe=new Date(0);probe.setUTCHours(0,0,0,0);probe.setUTCFullYear(y,m-1,d);return probe.getUTCFullYear()===y&&probe.getUTCMonth()===m-1&&probe.getUTCDate()===d}
 function scheduleTime(value){const match=/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(scheduleDigits(value).trim());if(!match)return '';const h=Number(match[1]),m=Number(match[2]),s=Number(match[3]||0);if((h===0||h===24)&&m===0&&s===0)return '24:00';if(h<12||h>23||m>59||s>59)return '';return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+(s?':'+String(s).padStart(2,'0'):'')}
@@ -189,7 +190,7 @@ function scheduleLabel(dateValue,timeValue){const date=scheduleDigits(dateValue)
 function pendingScheduleOrder(){try{const id=sessionStorage.getItem('ss_pending_order_id')||'';return /^[0-9a-f-]{36}$/i.test(id)?id:''}catch(_){return ''}}
 if($("success-close"))$("success-close").onclick=()=>{$("success-dialog").hidden=true;$("open").focus()};
 document.addEventListener("keydown",e=>{const modal=$("success-dialog");if(!modal||modal.hidden)return;if(e.key==="Escape"){e.preventDefault();$("success-close").click();return}if(e.key!=="Tab")return;const focusable=[...modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])')].filter(el=>!el.hidden);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&(document.activeElement===first||!modal.contains(document.activeElement))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||!modal.contains(document.activeElement))){e.preventDefault();first.focus()}});
-$("send").onclick=async()=>{if(!window.SWEETSTATION_CONFIG?.orderingEnabled){$("st").textContent="استقبال الطلبات متوقف مؤقتًا. الأسعار المعروضة تجريبية.";return}if(!total()){$("st").textContent="ضيف منتج الأول";return}
+$("send").onclick=async()=>{if(orderSubmitting)return;orderSubmitting=true;const button=$("send");button.disabled=true;try{if(!window.SWEETSTATION_CONFIG?.orderingEnabled){$("st").textContent="استقبال الطلبات متوقف مؤقتًا. الأسعار المعروضة تجريبية.";return}if(!total()){$("st").textContent="ضيف منتج الأول";return}
 if(!catalogReady){$("st").textContent="تعذر تحميل المنيو. حدّث الصفحة وحاول تاني.";return}
 if(!$("nm").value.trim()){$("st").textContent="اكتب اسمك.";$("nm").focus();return}
 if(!$("ph").value.trim()){$("st").textContent="اكتب رقم موبايلك.";$("ph").focus();return}
@@ -203,7 +204,6 @@ const deliveryDate=scheduleDigits($("dt").value).trim(),deliveryTime=scheduleTim
 const way=pick("way"),items=P.map((p,i)=>Q[i]?`▪️ ${p.n}\n      ${Q[i]} × ${egp(p.p)} = *${egp(p.p*Q[i])}*`:"").filter(Boolean),line="━━━━━━━━━━━━";
 const t=["🍰 *طلب جديد - Sweet Station*",line,"🛒 *الطلب*",...items,line,"💰 المنتجات: "+egp(total()),way==="توصيل"&&"🚚 التوصيل داخل المنصورة: "+egp(20),"💰 *الإجمالي: "+egp(total()+(way==="توصيل"?20:0))+"*",line,"👤 الاسم: "+$("nm").value.trim(),"📱 الموبايل: "+nd($("ph").value.trim()),"🚚 الاستلام: "+way,way==="توصيل"&&"📍 العنوان: "+$("ad").value.trim(),"💳 الدفع: "+pick("pay"),$("gift").checked&&"🎁 الطلب هدية",deliveryDate&&deliveryTime&&"📅 الميعاد: "+scheduleLabel(deliveryDate,deliveryTime),$("nt").value.trim()&&"📝 ملاحظات: "+$("nt").value.trim()].filter(Boolean).join("\n");
 const payload={q:Q.slice(),name:$("nm").value.trim(),phone:nd($("ph").value.trim()).replace(/[\s-]/g,""),way:way,address:way==="توصيل"?$("ad").value.trim():"",pay:pick("pay"),notes:[$("gift").checked?"هدية":"",$("dt").value,$("nt").value.trim()].filter(Boolean).join(" | "),...(deliveryDate&&deliveryTime?{deliveryDate,deliveryTime}:{}),expectedSubtotal:total(),expectedPrices:P.map(p=>p.p),expectedNames:P.map(p=>p.n)};
-const button=$("send");
 try{
  if(!window.SweetBackend)throw new Error("نظام الطلبات لسه غير مهيأ. تواصل مع المحل.");
  SweetBackend.config();
@@ -231,7 +231,7 @@ try{
  if(PHONE){const a=document.createElement("a");a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("🔖 رقم الطلب: "+orderNumber+"\n"+t);a.target="_blank";a.rel="noopener noreferrer";a.textContent="تواصل معنا على واتساب";success.append(a)}
  try{const modal=$("success-dialog");if(modal){ $("success-id").textContent=orderNumber;$("success-track").href=privateLink;$("success-link").value=privateLink;$("copy-status").textContent="";$("copy-tracking").onclick=async()=>{try{await navigator.clipboard.writeText(privateLink);$("copy-status").textContent="تم نسخ الرابط"}catch(_){$("success-link").select();$("copy-status").textContent="حدد الرابط وانسخه بنفسك"}};$("success-total").textContent=egp(receipt.total);const cartDialog=$("d");if(cartDialog.open){if(window.HTMLDialogElement&&HTMLDialogElement.prototype.close)HTMLDialogElement.prototype.close.call(cartDialog);else cartDialog.close()}modal.hidden=false;$("success-close").focus() }else if(typeof $("st").scrollIntoView==="function")$("st").scrollIntoView({block:"nearest"})}catch(_){if(typeof $("st").scrollIntoView==="function")$("st").scrollIntoView({block:"nearest"})}
 }catch(error){$("st").textContent=(error&&error.message?error.message:"تعذر تسجيل الطلب.")+" لو مش متأكد إنه وصل، تواصل مع المحل قبل تكراره.";if(typeof $("st").scrollIntoView==="function")$("st").scrollIntoView({block:"nearest"})}
-finally{button.disabled=false}
+}finally{orderSubmitting=false;button.disabled=false}
 };
 try{JSON.parse(localStorage.getItem("ssq")||"[]").forEach((v,i)=>{if(i<Q.length)Q[i]=Math.min(50,Math.max(0,Math.floor(+v||0)))})}catch(e){}
 const draw0=cart;cart=()=>{draw0();try{localStorage.setItem("ssq",JSON.stringify(Q))}catch(e){}};
@@ -250,7 +250,7 @@ function lgAttr(el,key){const value=el.getAttribute(key);if(value===null)return;
 function apply(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName)&&!n.parentNode.closest("[data-no-translate]"))lg(n,"nodeValue");document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(e=>lg(e,"placeholder"));document.querySelectorAll("[aria-label],img[alt]").forEach(el=>{if(!el.closest("[data-no-translate]")&&el.id!=="lang")for(const key of ["aria-label","alt"])lgAttr(el,key)})}
 function setLang(){document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";document.title=en?"Sweet Station | Order Online":"Sweet Station | اطلب أونلاين";$("lang").textContent=en?"ع":"EN";$("lang").setAttribute("aria-label",en?"Switch to Arabic":"Switch to English");if(window.updateStoreTitle)window.updateStoreTitle();apply()}
 $("lang").onclick=()=>{en=!en;put("ssl",en);setLang()};
-const co=document.createElement("div");$("tot").after(co);while(co.nextSibling)co.append(co.nextSibling);
+const co=document.createElement("div");co.id="co";$("tot").after(co);while(co.nextSibling)co.append(co.nextSibling);
 $("rows").after($("sug"));$("d").prepend($("x"));$("x").textContent="×";$("x").setAttribute("aria-label","close");
 const go=document.createElement("button"),back=document.createElement("button");go.className=back.className="w";go.id="go";back.id="back";go.textContent="إتمام الطلب";back.textContent="رجوع للسلة";$("tot").after(go);co.prepend(back);
 const sm=document.createElement("div"),pg=document.createElement("div");sm.id="sm";pg.id="pg";pg.innerHTML="<span></span><span></span>";back.after(sm);$("x").after(pg);
@@ -474,4 +474,5 @@ html.cart-open{overflow:hidden;overscroll-behavior:none}
 #pv{overscroll-behavior:contain;overflow-x:hidden}
 </style>
 <script src="cart-scroll.js"></script>
+<script src="checkout-ux.js"></script>
 <section id="app-install" class="app-install" data-no-translate data-i18n-ignore hidden aria-label="Sweet Station app"><h2></h2><p class="app-description"></p><button type="button"></button><p class="app-help" role="status" aria-live="polite"></p></section></body></html>
