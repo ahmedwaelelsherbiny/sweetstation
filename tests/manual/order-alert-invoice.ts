@@ -14,9 +14,18 @@ function ok(value: unknown, label: string) {
   if (!value) throw new Error(label);
 }
 
-// Import the exact handler-only module used by the pinned hosted deployment.
-// It has no server side effect, so the test can mock Telegram safely.
-const api = await import("../../supabase/functions/order-alert/handler.ts");
+// Import the exact handler-only module through a data URL, matching the
+// connector-compatible hosted bootstrap. This also exercises npm's nested
+// default-export interop instead of bypassing it with supplied dependencies.
+const handlerSource = await Deno.readTextFile(
+  new URL("../../supabase/functions/order-alert/handler.ts", import.meta.url),
+);
+const handlerBytes = new TextEncoder().encode(handlerSource);
+let handlerBinary = "";
+for (let i = 0; i < handlerBytes.length; i += 32768) {
+  handlerBinary += String.fromCharCode(...handlerBytes.subarray(i, i + 32768));
+}
+const api = await import(`data:text/javascript;base64,${btoa(handlerBinary)}`);
 
 const bidi = bidiFactory();
 const mixed = "2026-12-21 · 12:00 ص (منتصف الليل) · Africa/Cairo";
@@ -72,7 +81,7 @@ const request = new Request("https://example.invalid/order-alert", {
   headers: { "x-order-alert-secret": "private", "content-type": "application/json" },
   body: JSON.stringify({ order }),
 });
-const response = await api.handleRequest(request, { PDFDocument, reshaper, bidiFactory });
+const response = await api.handleRequest(request);
 equal(response.status, 200, "mocked order alert status");
 equal(calls.length, 1, "Telegram call count");
 ok(calls[0].url.endsWith("/sendDocument"), "must use sendDocument");

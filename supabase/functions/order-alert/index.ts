@@ -1434,6 +1434,16 @@ function utf8Length(value) {
 const LEGACY_MESSAGE =
   "🔔 فيه طلب جديد على Sweet Station. افتح صفحة المطبخ للتفاصيل.";
 
+function unwrapModule(module) {
+  // npm/CJS interop can add another default wrapper when a module is loaded
+  // from a data: URL in the Edge Runtime. Unwrap until the actual export.
+  let value = module;
+  while (value && typeof value !== "function" && value.default) {
+    value = value.default;
+  }
+  return value;
+}
+
 async function loadPdfDependencies() {
   const [pdf, reshape, bidi] = await Promise.all([
     import("npm:pdfkit@0.17.2"),
@@ -1441,9 +1451,9 @@ async function loadPdfDependencies() {
     import("npm:bidi-js@1.0.0/dist/bidi.mjs"),
   ]);
   return {
-    PDFDocument: pdf.default,
-    reshaper: reshape.default,
-    bidiFactory: bidi.default,
+    PDFDocument: unwrapModule(pdf),
+    reshaper: unwrapModule(reshape),
+    bidiFactory: unwrapModule(bidi),
   };
 }
 
