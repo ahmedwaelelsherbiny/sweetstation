@@ -2,7 +2,7 @@
 // The full implementation is handler.ts; index.ts remains available for a
 // normal self-contained Supabase CLI deployment. Keep HANDLER_REF pinned to a
 // commit containing that exact handler when publishing a new implementation.
-const HANDLER_REF = "dd4597c4c81136797fb8730109ddf83d435e6e9f";
+const HANDLER_REF = "8cd18e572e6b6a83ec3a34286993779e90fec6d9";
 const SOURCE_URL = `https://api.github.com/repos/ahmedwaelelsherbiny/sweetstation/contents/supabase/functions/order-alert/handler.ts?ref=${HANDLER_REF}`;
 
 type AlertHandler = (request: Request) => Response | Promise<Response>;
