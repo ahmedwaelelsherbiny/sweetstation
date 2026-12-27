@@ -19,13 +19,22 @@ function collectionRate(ordered,paid){
  return total===null||collected===null||total<=0?null:collected/total*100;
 }
 
+function monthsBefore(end,months){
+ const result=new Date(end.getTime()),day=result.getUTCDate();
+ result.setUTCDate(1);result.setUTCMonth(result.getUTCMonth()-months);
+ const lastDay=new Date(Date.UTC(result.getUTCFullYear(),result.getUTCMonth()+1,0)).getUTCDate();
+ result.setUTCDate(Math.min(day,lastDay));
+ return result.toISOString().slice(0,10);
+}
 function periodRange(preset,today){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(today||'')))return null;
  const end=new Date(today+'T12:00:00Z');
- if(!Number.isFinite(end.getTime()))return null;
+ if(!Number.isFinite(end.getTime())||end.toISOString().slice(0,10)!==today)return null;
  const to=end.toISOString().slice(0,10);
- let days=preset==='today'?1:preset==='7'?7:preset==='30'?30:0;
+ if(preset==='all')return{from:'',to:'',allTime:true};
  if(preset==='month')return{from:to.slice(0,8)+'01',to};
+ if(preset==='3months'||preset==='6months'||preset==='year')return{from:monthsBefore(end,preset==='3months'?3:preset==='6months'?6:12),to};
+ let days=preset==='today'?1:preset==='7'?7:preset==='30'?30:0;
  if(!days)return null;
  end.setUTCDate(end.getUTCDate()-days+1);
  return{from:end.toISOString().slice(0,10),to};
@@ -142,10 +151,16 @@ function init(){
  buttons.forEach(button=>button.addEventListener('click',()=>{
   if(byId('refresh')&&byId('refresh').disabled)return;
   const range=periodRange(button.dataset.period,todayCairo());if(!range)return;
-  const from=byId('date-from'),to=byId('date-to');if(!from||!to)return;
-  from.value=range.from;to.value=range.to;setActive(button.dataset.period);submitReport(byId('report-form'));
+  const from=byId('date-from'),to=byId('date-to'),form=byId('report-form');if(!from||!to)return;
+  const allTime=button.dataset.period==='all';from.required=!allTime;to.required=!allTime;if(form&&form.dataset)form.dataset.allTime=allTime?'true':'false';
+  from.value=range.from;to.value=range.to;setActive(button.dataset.period);submitReport(form);
  }));
- ['date-from','date-to'].forEach(id=>{const input=byId(id);if(input)input.addEventListener('input',()=>setActive(null))});
+ ['date-from','date-to'].forEach(id=>{const input=byId(id);if(input)input.addEventListener('input',()=>{
+  const form=byId('report-form');if(form&&form.dataset&&form.dataset.allTime==='true'){
+   form.dataset.allTime='false';['date-from','date-to'].forEach(key=>{const field=byId(key);if(field)field.required=true});
+  }
+  setActive(null);
+ })});
 }
 
 const api={collectionRate,periodRange,trendRows,summarizeOrders,render,renderOrders,refresh,clearReport,clearOrders,clear,init};
