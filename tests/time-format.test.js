@@ -53,10 +53,10 @@ test('formats appointments without changing their stored 24-hour meaning', () =>
   );
 });
 
-test('checkout uses a 12-hour text field instead of a locale-dependent native time picker', () => {
+test('checkout uses required time choices instead of a free-text time field', () => {
   const html = fs.readFileSync('index.html', 'utf8');
-  assert.match(html, /<input id="time" type="text"[^>]*placeholder="06:30 PM"/);
-  assert.doesNotMatch(html, /<input id="time" type="time"/);
+  assert.match(html, /<select id="time"[^>]*required/);
+  assert.doesNotMatch(html, /<input id="time"/);
   assert.match(html, /time-format\.js/);
 });
 
