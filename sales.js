@@ -3,13 +3,15 @@
 const $=id=>document.getElementById(id),ui={login:$('login'),dashboard:$('dashboard'),email:$('email'),password:$('password'),signin:$('signin'),logout:$('logout'),from:$('date-from'),to:$('date-to'),refresh:$('refresh'),report:$('report'),message:$('message'),methods:$('methods'),daily:$('daily'),empty:$('daily-empty')};
 let token='',expiresAt=0,epoch=0,busy=false,ordersBusy=false,ordersStale=true,reportDirty=false,lastReport=null;
 const T=s=>typeof AdminI18n!=='undefined'?AdminI18n.t(s):s;
+const timeLanguage=()=>typeof AdminI18n==='undefined'?(document.documentElement&&document.documentElement.lang==='ar'?'ar':'en'):AdminI18n.isEnglish()?'en':'ar';
+const displayAppointment=(date,time)=>SweetTime.formatAppointment(date,time,timeLanguage());
 const ordersRoot=$('sales-orders'),ordersRefresh=$('orders-refresh');
 const dirtyOrdersMessage='فيه تعديلات طلبات لسه ما اتحفظتش. لو كملت هتضيع. هل تريد المتابعة؟';
 function dirtyOrders(excluded=[]){return !!ordersRoot&&Array.from(ordersRoot.querySelectorAll('[data-dirty="true"]')).some(el=>el.dataset&&el.dataset.dirty==='true'&&!excluded.includes(el))}
 if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('beforeunload',e=>{if(dirtyOrders()){e.preventDefault();e.returnValue=''}});
 function status(s,error=false){ui.message.textContent=T(s);ui.message.classList.toggle('error',error)}
 function money(n){return Number(n||0).toLocaleString('en-US')+(typeof AdminI18n!=='undefined'&&AdminI18n.isEnglish()?' EGP':' ج.م')}
-function orderSchedule(row){if(!row.delivery_date||!row.delivery_time)return '';const time=String(row.delivery_time).slice(0,5);return (typeof AdminI18n!=='undefined'&&AdminI18n.isEnglish()?'Delivery appointment: ':'ميعاد التسليم: ')+row.delivery_date+' · '+time+(time==='24:00'?' (منتصف الليل)':'')+' · Africa/Cairo'}
+function orderSchedule(row){if(!row.delivery_date||!row.delivery_time)return '';const appointment=displayAppointment(row.delivery_date,row.delivery_time);return appointment?(typeof AdminI18n!=='undefined'&&AdminI18n.isEnglish()?'Delivery appointment: ':'ميعاد التسليم: ')+appointment:''}
 function todayCairo(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=type=>parts.find(p=>p.type===type).value;return v('year')+'-'+v('month')+'-'+v('day')}
 const today=todayCairo(),prior=new Date(today+'T12:00:00Z');prior.setUTCDate(prior.getUTCDate()-29);ui.from.value=prior.toISOString().slice(0,10);ui.to.value=today;
 let stopIdle=null;
@@ -30,7 +32,7 @@ async function loadOrders(){
  try{const rows=await SweetBackend.call('/rest/v1/rpc/ss_list_orders',{},token);if(mine!==epoch)return;if(!Array.isArray(rows))throw Error(T('استجابة غير صالحة من الخدمة.'));
  let liveMenu=null;if(typeof createSalesDetailsEditor==='function'){try{const menu=await SweetBackend.call('/rest/v1/rpc/ss_staff_menu',{},token);if(mine!==epoch)return;if(Array.isArray(menu))liveMenu=menu}catch(_){liveMenu=null}}
  if(!rows.length){const p=document.createElement('p');p.textContent=T('مفيش طلبات حاليًا.');ordersRoot.append(p)}
- rows.forEach(r=>{const card=document.createElement('article');card.className='edit-card';const id=document.createElement('strong');id.textContent=String(r.order_number||r.id);id.dir='ltr';const details=document.createElement('p');details.textContent=String(r.customer_name)+' · '+String(r.phone)+' · '+T('إجمالي الطلب شامل الشحن')+': '+money(r.total);card.append(id,details);const appointment=orderSchedule(r);if(appointment){const p=document.createElement('p');p.className='order-schedule';p.textContent=appointment;card.append(p)}
+ rows.forEach(r=>{const card=document.createElement('article');card.className='edit-card';const id=document.createElement('strong');id.textContent=String(r.order_number||r.id);id.dir='ltr';const details=document.createElement('p');details.textContent=String(r.customer_name)+' · '+String(r.phone)+' · '+T('إجمالي الطلب شامل الشحن')+': '+money(r.total);card.append(id,details);const appointment=orderSchedule(r);if(appointment){const p=document.createElement('p');p.className='order-schedule';p.dataset.deliveryDate=String(r.delivery_date);p.dataset.deliveryTime=String(r.delivery_time);p.textContent=appointment;card.append(p)}
  const makeSelect=(label,values,value)=>{const l=document.createElement('label');l.textContent=T(label);const select=document.createElement('select');select.setAttribute('aria-label',T(label));select.dataset.dirty='false';select.addEventListener('change',()=>{select.dataset.dirty=select.value===value?'false':'true'});values.forEach(v=>{const option=document.createElement('option');option.value=v;option.textContent=T(v);option.selected=v===value;select.append(option)});card.append(l,select);return select};
  const order=makeSelect('حالة الطلب',['جديد','قيد التحضير','جاهز','تم التسليم','ملغي'],r.order_status),payment=makeSelect('حالة الدفع',['غير مدفوع','بانتظار المراجعة','مدفوع'],r.payment_status),save=document.createElement('button');save.className='primary';save.type='button';save.textContent=T('حفظ التعديلات');card.append(save);if(typeof createSalesDetailsEditor==='function'&&liveMenu)card.append(createSalesDetailsEditor(r,async (payload,form)=>{
  if(ordersBusy||ordersStale||!token)return;if(dirtyOrders([form])&&!confirm(T(dirtyOrdersMessage)))return;if(!confirm(T('تأكيد تعديل بيانات الطلب؟ لو الأصناف أو الأسعار اتغيرت، الدفع المؤكد هيرجع للمراجعة.')))return;
@@ -42,7 +44,7 @@ async function loadOrders(){
 if(ordersRefresh)ordersRefresh.onclick=()=>{if(!dirtyOrders()||confirm(T(dirtyOrdersMessage)))loadOrders()};
 if($('print-report'))$('print-report').onclick=()=>{if(lastReport&&typeof AdminPrint!=='undefined')AdminPrint.report(lastReport.data,lastReport.from,lastReport.to,lastReport.insights)};
 [ui.from,ui.to].forEach(input=>input.addEventListener('change',()=>{lastReport=null;ui.report.hidden=true}));
-document.addEventListener('admin-language-change',()=>{if(token){if(dirtyOrders()){status('التعديلات غير المحفوظة لسه موجودة. احفظها أو حدّث الطلبات بعد الانتهاء.');return}load();loadOrders()}});
+document.addEventListener('admin-language-change',()=>{if(ordersRoot)ordersRoot.querySelectorAll('.order-schedule').forEach(p=>{p.textContent=orderSchedule({delivery_date:p.dataset.deliveryDate,delivery_time:p.dataset.deliveryTime})});if(token){if(dirtyOrders()){status('التعديلات غير المحفوظة لسه موجودة. احفظها أو حدّث الطلبات بعد الانتهاء.');return}load();loadOrders()}});
 document.addEventListener('admin-logout-request',e=>logout((e&&e.detail)||'انتهت الجلسة. سجل الدخول مرة أخرى.'));
 $('report-form').addEventListener('submit',e=>{e.preventDefault();load()});ui.logout.onclick=()=>{if(!dirtyOrders()||confirm(T(dirtyOrdersMessage)))logout('تم الخروج من الإدارة.')};
 

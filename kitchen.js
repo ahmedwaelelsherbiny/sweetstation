@@ -4,6 +4,8 @@ const SHEET_ID='10D5LGcPna915soHYVHQ-qYGeNzkIlrjejqm90OgnFUI';
 const SCOPE='https://www.googleapis.com/auth/spreadsheets';
 const BASE='https://sheets.googleapis.com/v4/spreadsheets/'+SHEET_ID+'/values/';
 const $=id=>document.getElementById(id);
+const displayTime=value=>SweetTime.formatTime(value,'ar',{seconds:true});
+const displayDateString=value=>SweetTime.formatDateString(value,'ar',{seconds:true});
 const ui={login:$('login'),dashboard:$('dashboard'),client:$('client'),signin:$('signin'),logout:$('logout'),refresh:$('refresh'),root:$('orders'),message:$('message'),count:$('active-count')};
 const next={'جديد':'قيد التحضير','قيد التحضير':'جاهز','جاهز':'تم التسليم'};
 let accessToken='',expiresAt=0,epoch=0,busy=false,rows=[],filter='active',controller=null;
@@ -23,7 +25,7 @@ async function getValues(){const result=await api(encodeURIComponent("'Sheet1'!A
 function setBusy(value){busy=value;ui.refresh.disabled=value;ui.root.querySelectorAll('button').forEach(b=>b.disabled=value)}
 async function load(){
  if(!accessToken||busy)return;const mine=epoch;controller=new AbortController();setBusy(true);status('جاري تحديث الطلبات…');
- try{const values=await getValues();if(mine!==epoch)return;rows=KitchenCore.parseSheet(values);render();status('آخر تحديث: '+new Date().toLocaleTimeString('ar-EG'));setBusy(false)}catch(e){fail(e,mine)}
+ try{const values=await getValues();if(mine!==epoch)return;rows=KitchenCore.parseSheet(values);render();status('آخر تحديث: '+displayTime(new Date()));setBusy(false)}catch(e){fail(e,mine)}
 }
 async function update(row,order,payment){
  if(busy||!accessToken)return;
@@ -42,7 +44,7 @@ function render(){
  const active=rows.filter(r=>!['تم التسليم','ملغي'].includes(r.cells[12]));ui.count.textContent='('+active.length+')';
  const visible=filter==='active'?active:rows;
  if(!visible.length){ui.root.append(node('div','empty','مفيش طلبات هنا حاليًا.'));return}
- visible.forEach(row=>{const r=row.cells,card=node('article','card'),top=node('div','cardtop'),id=node('div');id.append(node('strong','',r[0]),node('div','date',r[1]));top.append(id,node('span','badge'+(r[12]==='جاهز'?' ready':''),r[12]||'حالة غير معروفة'));card.append(top);
+ visible.forEach(row=>{const r=row.cells,card=node('article','card'),top=node('div','cardtop'),id=node('div');id.append(node('strong','',r[0]),node('div','date',displayDateString(r[1])));top.append(id,node('span','badge'+(r[12]==='جاهز'?' ready':''),r[12]||'حالة غير معروفة'));card.append(top);
  const info=node('div','details');info.append(node('div','items',r[7]),node('p','',r[2]+' · '+r[3]),node('p','',r[4]+(r[5]?' · '+r[5]:'')),node('p','total','الإجمالي: '+r[10]+' ج.م (التوصيل '+r[9]+')'),node('p','','الدفع: '+r[6]+' · '+r[13]));if(r[11])info.append(node('p','notes','ملاحظات: '+r[11]));card.append(info);
  const actions=node('div','actions');
  if(next[r[12]]){const b=node('button','primary','نقل إلى: '+next[r[12]]);b.onclick=()=>update(row,next[r[12]],r[13]);actions.append(b)}

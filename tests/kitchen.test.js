@@ -36,7 +36,7 @@ function makeHarness() {
  let values=[header,order.slice()],calls=[],auth;
  const document={hidden:false,getElementById:id=>ids[id],createElement:tag=>{const e=new Element();e.tag=tag;return e},querySelectorAll:s=>s==='.filter'?filters:[],addEventListener:()=>{}};
  const google={accounts:{oauth2:{initTokenClient:opts=>{auth=opts;return {requestAccessToken(){}}}}}};
- const sandbox={document,window:{google},google,localStorage:{getItem:()=>'',setItem:()=>{}},AbortController,Date,confirm:()=>true,setInterval:()=>0,KitchenCore:core,console,
+ const sandbox={document,window:{google},google,localStorage:{getItem:()=>'',setItem:()=>{}},AbortController,Date,confirm:()=>true,setInterval:()=>0,KitchenCore:core,SweetTime:require('../time-format.js'),console,
   fetch:async(url,options)=>{calls.push({url,options});if(options.method==='PUT'){values[1][12]=JSON.parse(options.body).values[0][0];values[1][13]=JSON.parse(options.body).values[0][1];return {ok:true,json:async()=>({})}}return {ok:true,json:async()=>({values:values.map(r=>r.slice())})}}};
  vm.createContext(sandbox);vm.runInContext(fs.readFileSync('kitchen.js','utf8'),sandbox);
  return {ids,filters,calls,getAuth:()=>auth,mutate:fn=>fn(values),tick:()=>new Promise(r=>setImmediate(r))};
