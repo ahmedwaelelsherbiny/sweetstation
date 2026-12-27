@@ -280,11 +280,8 @@
   }
 
   document.addEventListener('store-language-change', () => {
-    const field = byId('time');
-    if (field && field.value && typeof scheduleTime === 'function') {
-      const normalized = scheduleTime(field.value);
-      if (normalized && typeof scheduleDisplayTime === 'function') field.value = scheduleDisplayTime(normalized);
-    }
+    // The select keeps its normalized value; updateScheduleLanguage() only
+    // rebuilds the visible option labels for the new language.
     renderSummary();
   });
 
