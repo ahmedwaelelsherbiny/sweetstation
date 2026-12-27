@@ -10,3 +10,15 @@
 .report-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 .report-grid>*,.top-products{min-width:0}
 @media(max-width:800px){.report-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Sales is organized as three distinct sections, without moving any data. */
+.sales-section{scroll-margin-top:24px;margin:0 0 24px;padding:22px;background:#fffdfe;border:1px solid #eadde2;border-radius:24px;box-shadow:0 12px 35px #43162b0a}
+.sales-section.finance-section{margin-top:0;padding-top:22px;background:#fbf7f9;border-color:#e4d2da;border-top:1px solid #e4d2da}
+.sales-section.edit-orders{margin-top:0;padding-top:22px;border-top:1px solid #eadde2}
+.section-index{display:inline-grid;place-items:center;min-width:36px;height:36px;margin-bottom:9px;border-radius:11px;background:#f3e5eb;color:#6b1f36;font-size:12px;font-weight:800;letter-spacing:.08em}
+.finance-title .section-index{background:#ead8e1;color:#61213a}
+.sales-section-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0;padding:0;background:transparent;border:0}
+.sales-section-nav a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 14px;background:#fff;color:#6b1f36;border:1px solid #e5d2d9;border-radius:12px;text-align:center;text-decoration:none;font-weight:700;transition:border-color .18s,box-shadow .18s}
+.sales-section-nav a:hover{border-color:#b98a9c;box-shadow:0 5px 16px #6b1f3612}
+.sales-section .sales-head,.sales-section .finance-title,.sales-section .edit-orders-head{align-items:flex-start}
+@media(max-width:700px){.sales-section{padding:16px;border-radius:18px}.sales-section.finance-section,.sales-section.edit-orders{padding-top:16px}.sales-section-nav{grid-template-columns:1fr;gap:8px}.sales-section-nav a{justify-content:flex-start}.section-index{min-width:32px;height:32px;margin-bottom:7px}}

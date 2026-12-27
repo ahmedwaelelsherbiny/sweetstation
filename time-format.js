@@ -146,14 +146,14 @@
     return displayDigits(date, lang, opts) + (lang === 'ar' ? '، ' : ' · ') + time;
   }
 
-  function formatAppointment(dateValue, timeValue, locale) {
+  function formatAppointment(dateValue, timeValue, locale, options) {
     const lang = language(locale);
     const date = asciiDigits(dateValue).trim();
     const parsed = parseTime(timeValue);
     if (!date || !parsed) return '';
     const midnight = parsed.hour === 0 && parsed.minute === 0 && parsed.second === 0;
     const note = midnight ? ' (' + (lang === 'ar' ? 'منتصف الليل' : 'midnight') + ')' : '';
-    return date + ' · ' + formatTime(timeValue, lang) + note + ' · Africa/Cairo';
+    return date + ' · ' + formatTime(timeValue, lang, options) + note + ' · Africa/Cairo';
   }
 
   /* Google Sheets returns display strings, not necessarily Date objects. Keep
