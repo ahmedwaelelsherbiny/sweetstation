@@ -171,3 +171,11 @@ test('generated function embeds the shared formatter and complete font license',
   assert.ok(handler.includes('export { handleRequest'));
   assert.ok(!handler.includes('Deno.serve('), 'handler import must not start a second server');
 });
+
+test('connector bootstrap uses a pinned request-time module', () => {
+  const hosted = fs.readFileSync('supabase/functions/order-alert/hosted.ts', 'utf8');
+  assert.match(hosted, /const HANDLER_REF = "[0-9a-f]{40}"/);
+  assert.ok(hosted.includes('application/vnd.github.raw'));
+  assert.ok(hosted.includes('data:text/javascript;base64'));
+  assert.ok(!hosted.includes('import { handleRequest } from "https://'));
+});
