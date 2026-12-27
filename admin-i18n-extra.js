@@ -57,7 +57,7 @@ window.AdminTranslations={
 };
 
 Object.assign(window.AdminTranslations,{
-'فترات سريعة':'Quick periods','اليوم فقط':'Today','آخر ٧ أيام':'Last 7 days','آخر ٣٠ يومًا':'Last 30 days','هذا الشهر':'This month',
+'فترات سريعة':'Quick periods','اليوم فقط':'Today','آخر ٧ أيام':'Last 7 days','آخر ٣٠ يومًا':'Last 30 days','هذا الشهر':'This month','آخر ٣ أشهر':'Last 3 months','آخر ٦ أشهر':'Last 6 months','آخر سنة':'Last year','كل الوقت':'All time',
 'نظرة سريعة على المبيعات':'Sales overview','نسبة التحصيل':'Collection rate','الطلبات الملغاة':'Cancelled orders',
 'حركة المبيعات اليومية':'Daily sales trend','قيمة المنتجات والمدفوع حسب يوم إنشاء الطلب.':'Product value and confirmed payments by order creation day.',
 'ملخص طرق الدفع':'Payment methods overview','نسبة كل طريقة من المدفوع المؤكد.':'Share of confirmed payments by method.',

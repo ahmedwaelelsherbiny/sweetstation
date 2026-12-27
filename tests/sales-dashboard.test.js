@@ -8,7 +8,13 @@ test('sales dashboard period presets use Cairo date ranges', () => {
   assert.deepEqual(dashboard.periodRange('7', '2026-12-20'), { from: '2026-12-14', to: '2026-12-20' });
   assert.deepEqual(dashboard.periodRange('30', '2026-12-20'), { from: '2026-11-21', to: '2026-12-20' });
   assert.deepEqual(dashboard.periodRange('month', '2026-12-20'), { from: '2026-12-01', to: '2026-12-20' });
+  assert.deepEqual(dashboard.periodRange('3months', '2026-12-20'), { from: '2026-09-20', to: '2026-12-20' });
+  assert.deepEqual(dashboard.periodRange('6months', '2026-12-20'), { from: '2026-06-20', to: '2026-12-20' });
+  assert.deepEqual(dashboard.periodRange('year', '2026-12-20'), { from: '2025-12-20', to: '2026-12-20' });
+  assert.deepEqual(dashboard.periodRange('3months', '2026-05-31'), { from: '2026-02-28', to: '2026-05-31' });
+  assert.deepEqual(dashboard.periodRange('all', '2026-12-20'), { from: '', to: '', allTime: true });
   assert.equal(dashboard.periodRange('unknown', '2026-12-20'), null);
+  assert.equal(dashboard.periodRange('30', '2026-02-30'), null);
 });
 
 test('sales dashboard calculates collection rate without dividing by zero', () => {
